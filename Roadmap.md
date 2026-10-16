@@ -1,0 +1,43 @@
+# Roadmap
+
+## Done
+
+### v0.7.0: intent router
+
+- Offline Thai intent router that tolerates typos and speech-to-text errors: 15 intents, 1.1 MB, CPU only, no dependencies.
+- 97.6% (121/124) on the frozen test set, 99.1% (111/112) held out.
+- Benchmark against Typhoon2 1B instruct (accuracy, speed, size).
+- Browser demo on GitHub Pages; `pip install` from GitHub.
+
+### v0.8.0: offline chat
+
+- `Chat` and `terai chat`: tools (calculator, date and time, unit conversion, random, text tools), memory saved to a session file, follow-ups.
+- Thai Wikipedia knowledge pack (8,192 articles, CC BY-SA 4.0) with the source named in every answer, and "I don't know" instead of guessing.
+- Chat mode in the browser demo (`docs/chat.js`), with JavaScript/Python parity.
+
+### v0.9.0: opt-in web search
+
+- `terai chat --web`, `Chat(web=True)`: Thai Wikipedia, then English Wikipedia, then an optional SearXNG instance.
+- Our own ranking and passage choice, citation on every web answer, 5-second timeout, cache, fallback to the pack when offline.
+- Web search switch in the browser demo, off by default.
+- Mocked-web parity between JavaScript and Python (24/24 turns).
+
+## Next: v1.0, more languages
+
+- Languages other than Thai, starting with English.
+- Each language gets its own training data, typo and speech-to-text augmentation, its own frozen test set, and must pass 90% accuracy.
+- Automatic language detection before the intent model, including mixed Thai-English messages.
+- It must stay small and run offline on CPU.
+
+## Later: optional language model backend (v1.x)
+
+- TER-AI keeps doing routing, tools, memory, retrieval and web search (the facts). An optional small model only rewrites those facts into more natural Thai, grounded in them.
+- Candidates: Gemma 3 (270M, 1B), small Qwen models, Typhoon2 (1B, 3B), compared on the same Thai chat eval for naturalness, hallucination, latency and RAM.
+- Optional install, offline on CPU (quantized), with plain TER-AI as the fallback. Each backend's license will be added to the repo, and the README will say which parts are ours.
+- The 0.x line stays TER-AI only. Backend work happens only in 1.x.
+
+## Web chat
+
+A web chat using TER-AI is planned together with v1.0, at [terai.eu.org](Domain) once the domain is approved.
+
+Have an idea? Open an issue and [GET IDEAS](GET-IDEAS) will reply.

@@ -1,1 +1,37 @@
-Welcome to the terai-router wiki!
+# TER-AI wiki
+
+TER-AI (`terai-router`) is a small Thai language toolkit that runs fully offline on CPU, with no runtime dependencies and no language model inside. Made with Sesame.
+
+It has two parts:
+
+- **Intent router.** Reads one Thai (or Thai-English) message, fixes common typos and speech-to-text errors, and returns one of 15 intents with a confidence score. Model v0.7.0, 1.1 MB, 97.6% (121/124) on the frozen test set.
+- **Chat** (since v0.8.0). An offline Thai chat that answers with real tools (calculator, date and time, unit conversion, random), answers knowledge questions from a bundled Thai Wikipedia pack (8,192 articles) with the source named, remembers what the user tells it, and says it does not know instead of guessing. Since v0.9.0 it can also search Wikipedia, but only when you turn that on.
+
+Current version: **0.9.0**.
+
+The name: TER comes from the Thai word "เธอ" (you), and it works both ways. TER-AI calls the user เธอ, and the user calls TER-AI เธอ.
+
+## Links
+
+- Repository: https://github.com/klanarongz2009-sketch/terai-router
+- Live demo: https://klanarongz2009-sketch.github.io/terai-router/
+- README: https://github.com/klanarongz2009-sketch/terai-router#readme
+- Issues (ask GET IDEAS for ideas): https://github.com/klanarongz2009-sketch/terai-router/issues
+
+## Pages
+
+- [Getting Started](Getting-Started): install and the `terai` commands
+- [Chat](Chat): `terai chat`, memory, tools, knowledge answers
+- [Router](Router): the 15 intents, the model, accuracy
+- [Web Demo](Web-Demo): the browser page, offline use, the Web search switch
+- [Web Search](Web-Search): opt-in Wikipedia search and what is sent
+- [Knowledge Pack](Knowledge-Pack): the Thai Wikipedia data and its license
+- [Evaluation](Evaluation): test sets, parity checks, test counts
+- [GET IDEAS](GET-IDEAS): the ideas bot on GitHub Issues
+- [Roadmap](Roadmap): what is done and what comes next
+- [Domain](Domain): terai.eu.org
+- [FAQ](FAQ)
+
+## License
+
+Code: MIT. The knowledge pack (`src/terai_router/data/knowledge_th.json`) is adapted from Thai Wikipedia and is licensed under CC BY-SA 4.0; see [Knowledge Pack](Knowledge-Pack) and `DATA_LICENSE`.
