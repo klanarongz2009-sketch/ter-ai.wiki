@@ -10,7 +10,7 @@ One self-contained page in dark mode. It has two modes: the intent router and a 
 - **Router mode:** the model and `docs/terai.js` are inlined in `docs/index.html`, so the router works offline once the page is loaded.
 - **Chat mode:** `docs/chat.js`, a JavaScript port of the Python `Chat`: tools, follow-ups, memory and knowledge answers.
 - **Memory:** saved in your browser (localStorage key `terai.chat.session.v1`). The **Clear session** button erases it.
-- **Knowledge pack:** `docs/knowledge_th.json` (11.9 MB, about 2.5 MB with gzip) is downloaded only the first time you ask a knowledge question.
+- **Knowledge pack:** `docs/knowledge_th.json` (11.9 MB; 2,782,344 bytes, about 2.8 MB, over the network with GitHub Pages gzip) is downloaded only the first time you ask a knowledge question.
 
 The JavaScript and Python versions give the same answers; see the parity numbers in [Evaluation](Evaluation).
 

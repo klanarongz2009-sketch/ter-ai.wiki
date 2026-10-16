@@ -7,7 +7,7 @@
 | Name | TER-AI Thai knowledge pack |
 | Version | 0.8.0 |
 | Articles | 8,192 |
-| Size | 11,937,726 bytes (about 2.5 MB with gzip) |
+| Size | 11,937,726 bytes; 2,782,344 bytes (about 2.8 MB) over the network with GitHub Pages gzip |
 | Source | Thai Wikipedia (th.wikipedia.org), lead sections of articles, plain text, shortened |
 | Retrieved | 2026-10-16 |
 | License | CC BY-SA 4.0 |
