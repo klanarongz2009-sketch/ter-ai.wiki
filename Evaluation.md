@@ -51,15 +51,16 @@ tth frontend: texts=850 checks=1700 identical=1700 diff=0
 - Chat: 790/790 turns identical (the parity run counts every turn, including turns the chat eval does not score, so its turn counts differ from the table above).
 - Web search, mocked: 24/24 turns identical. Both versions get the same recorded MediaWiki API responses (`eval/web_fixtures_v09.json`); one of the 8 conversations simulates being offline.
 - TTH text frontend (v0.10): `prepare()` and `chunk()` in `docs/tth.js` vs `terai_router.tth` on 850 texts (36 cases in `eval/tth_cases_v10.json` plus every Python chat reply above) with both ครับ and ค่ะ: 1,700/1,700 identical. See [[TTH]].
+- SANKPUP offline generator (v0.11): `generateSvg()` in `docs/sankpup.js` vs `terai_router.sankpup.offline` on 172 prompts (the 12 Gemma bench prompts, the TTH cases and the router test set) with seeds 0 to 3: 688/688 identical SVG. See [[SANKPUP]].
 
 ## Unit tests
 
 ```
 $ pytest -q
-108 passed, 1 skipped in 6.21s
+138 passed, 1 skipped in 7.28s
 ```
 
-Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_tth.py`, `test_tth_js_parity.py`, `test_tth_real.py`, `test_websearch.py`. The web search tests mock the network. The TTH tests need no model; `test_tth_real.py` makes real Wayu speech and runs only with `TERAI_TTH_REAL=1` (the skipped one).
+Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_sankpup.py`, `test_sankpup_js_parity.py`, `test_tth.py`, `test_tth_js_parity.py`, `test_tth_real.py`, `test_websearch.py`. The web search tests mock the network. The TTH tests need no model; `test_tth_real.py` makes real Wayu speech and runs only with `TERAI_TTH_REAL=1` (the skipped one).
 
 ## Run it yourself
 

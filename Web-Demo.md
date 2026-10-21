@@ -2,7 +2,7 @@
 
 https://klanarongz2009-sketch.github.io/terai-router/
 
-One self-contained page in dark mode. It has two modes: the intent router and a chat.
+One self-contained page in dark mode. It has three tabs: a chat, the intent router and SANKPUP (since v0.11.0: pictures from code with the offline generator, download as PNG, JPG or SVG; see [[SANKPUP]]).
 
 ## What runs where
 

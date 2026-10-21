@@ -29,6 +29,12 @@
 - `terai chat --speak` and the Speak replies (TTH) switch in the browser demo (Web Speech API th-TH, off by default).
 - Frontend parity between JavaScript and Python (1,700/1,700); 108 tests. See [[TTH]].
 
+### v0.11.0: SANKPUP, pictures from code
+
+- `terai sankpup`, `sankpup.generate(...)`: a local Gemma 4 model (default E2B, QAT Q4_0 GGUF) or the offline generator writes SVG, which is sanitized and rendered to PNG/JPG. Optional extras `sankpup` and `sankpup-gemma`. No cloud API.
+- Gemma 4 E2B bench on 8 CPU cores: 11/12 valid pictures, p50 24.2 s per picture.
+- SANKPUP tab in the browser demo (offline generator, byte-identical to Python, 688/688); 138 tests. See [[SANKPUP]].
+
 ## Next: v1.0, more languages
 
 - Languages other than Thai, starting with English.
