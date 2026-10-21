@@ -33,6 +33,7 @@ The name: TER comes from the Thai word "เธอ" (you), and it works both ways
 - [Knowledge Pack](Knowledge-Pack): the Thai Wikipedia data and its license
 - [Evaluation](Evaluation): test sets, parity checks, test counts
 - [GET IDEAS](GET-IDEAS): the ideas bot on GitHub Issues
+- [History](History): the full history of TER-AI, from the first terminal chatbot to v0.13.0
 - [Roadmap](Roadmap): what is done and what comes next
 - [Domain](Domain): terai.eu.org
 - [FAQ](FAQ)

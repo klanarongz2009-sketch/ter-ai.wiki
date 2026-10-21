@@ -12,6 +12,7 @@
 - [Knowledge Pack](Knowledge-Pack)
 - [Evaluation](Evaluation)
 - [GET IDEAS](GET-IDEAS)
+- [History](History)
 - [Roadmap](Roadmap)
 - [Domain](Domain)
 - [FAQ](FAQ)
