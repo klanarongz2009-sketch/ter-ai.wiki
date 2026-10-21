@@ -49,9 +49,10 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 | 2026-10-21 20:30 | v0.13.0 | MUML 1.0 HIQ, text-to-music audio on CPU | tag `v0.13.0` -> `c2cac26`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.13.0) |
 | 2026-10-22 03:15 to 03:44 | Project notice | PROJECT_NOTICE.md and .th.md | commits `59239cf`, `f73b7cf`, `7a1f7e5`, `372cb32` |
 | 2026-10-22 04:53 | v0.14.0 | TERM AI, the original Terminal AI, back as a limited-time trial until 2027-01-01 00:00:00 (UTC+7) | tag `v0.14.0` -> `0e2a5e5`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.14.0), pinned [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) |
+| 2026-10-22 05:57 | v0.15.0 | MuML 1.0 WA writes notes with the trained MuML 1.0 network (Markov v1 only as fallback); model id separate from the repository version | tag `v0.15.0` -> `c416ad2`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0) |
 | 2027-01-01 00:00 (UTC+7) | TERM AI removal (planned) | The trial ends; `terai term` stops running and TERM AI is removed from `main` | [[TERM-AI]] (Removal) |
 
-20 milestones in total: 4 before the public repository, 16 from the first public commit on (v0.14.0 included), plus the planned TERM AI removal on 2027-01-01.
+21 milestones in total: 4 before the public repository, 17 from the first public commit on (v0.15.0 included), plus the planned TERM AI removal on 2027-01-01.
 
 ## Phase 0: Terminal AI on the VM (2026-10-10 to 2026-10-11)
 
@@ -229,6 +230,14 @@ Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit
 - **Release.** v0.14.0 on 2026-10-22 04:53 (UTC+7), tag -> `0e2a5e5`; README banner and pinned announcement [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) in `147a410` on `main`.
 - **Planned removal.** 2027-01-01 00:00:00 (UTC+7): delete `src/terai_router/term_ai/`, `tests/test_term_ai.py`, `docs/TERM-AI.md` and the mentions listed on [[TERM-AI]]; unpin and close issue #6. Old tags stay.
 
+### v0.15.0: MuML 1.0 WA writes with the trained MuML 1.0 network (05:57)
+
+- **Evidence.** Commit and tag `v0.15.0` -> [`c416ad2`](https://github.com/klanarongz2009-sketch/terai-router/commit/c416ad2a47989cb8be9a2eb3298b70bd2dbce678); release ["v0.15.0: MuML 1.0 WA writes notes with the trained MuML 1.0 network"](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0), published 22:57Z, asset `muml-1.0-int8.bin`. Wiki page [MuML](MuML).
+- **Why.** The maintainer said the models still felt like they answered from a script. MuML 1.0 WA was still writing notes with Markov v1 although MuML 1.0 had finished training.
+- **What changed.** The browser and the new `terai muml-wa` command write notes with the MuML 1.0 network (decoder-only transformer, 3,332,352 parameters, int8 weights 3,421,372 bytes, val loss 1.3779). Markov v1 stays only as the fallback. The model id (MuML 1.0, note writer `muml-1.0-net`) is now named separately from the repository version, which stays 0.x.
+- **Validation.** Distinct 4-grams 0.757 -> 0.927, bars repeated 22.3% -> 1.2%, notes in key 97.6% -> 98.3%, ends on tonic 100% -> 26.7%. pytest 353 passed, 4 skipped; parity Markov v1 330/330, network 30/30.
+- **Release order.** Planned after TERAI1BETA; released first because the TERAI1BETA task had stopped. TERAI1BETA moves to the next version.
+
 ## Side projects around the repository
 
 ### GET IDEAS, the ideas bot
@@ -251,7 +260,7 @@ Nothing in this section is in a release.
 
 | Item | Stage | What exists |
 |---|---|---|
-| MuML 1.0, own music model | Implementation and validation on the VM; not integrated | Trained from scratch on the Nottingham data: 3,332,352 parameters, 957 training and 50 validation tunes, 30 epochs, best validation loss 1.3780, 55.1 minutes on CPU. MuML 1.0 WA still uses Markov v1. |
+| MuML 1.0, own music model | Integrated in v0.15.0 (MuML 1.0 WA note writer) | Trained from scratch on the Nottingham data: 3,332,352 parameters, 957 training and 50 validation tunes, 30 epochs, best validation loss 1.3780, 55.1 minutes on CPU. Used by MuML 1.0 WA since v0.15.0 (Markov v1 only as fallback). |
 | TTH named voices (6 male, 3 female) | Prototype on the VM | Requested 2026-10-17. Recipes made in the 2026-10-21 night shift: each name is a weighted sum of Wayu base-voice style vectors, with speed as the weighted sum of the base speeds. The first hand-made set was rejected (somchai/freets timbre cosine 0.9696, closer than any two shipped voices, whose maximum is 0.8474); a search brought the worst male pair to 0.8843. With only 4 male base voices, 6 male voices stay near 0.88. Not in the repository. A 2026-10-22 check put CER at 0 for all 21 voices on a neutral sentence; Whisper misheard 4 of the English voice names. |
 | TTH-MTL (multilingual TTH) | Proposal plus a measurement | The maintainer's order: fine-tune from ElevenLabs, else Gemini TTS, else k2-fsa/OmniVoice. A CPU test measured OmniVoice CER 0.0101 (RTF 53.1, 4,147 MB) and Wayu2 CER 0.0067 (RTF 7.79, 1,719 MB). No code in the repository. |
 | Temmo 1.0 | Prototype in the demo | See above; no release, no server. |
@@ -274,8 +283,9 @@ The next free release number is v0.15.0.
 | v0.12.0 | 169 passed, 1 skipped | + MuML WA 330/330 |
 | v0.13.0 | 293 passed, 4 skipped | + Temmo remix 42/42 |
 | v0.14.0 | 347 passed, 4 skipped | same as v0.13.0; + TERM AI leave-one-out 101/149 |
+| v0.15.0 | 353 passed, 4 skipped | same as v0.14.0; + MuML 1.0 network 30/30 |
 
-The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in every version from v0.7.0 to v0.14.0.
+The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in every version from v0.7.0 to v0.15.0.
 
 ## Known gaps and conflicts between sources
 

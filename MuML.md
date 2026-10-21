@@ -57,6 +57,18 @@ Python is the reference. `docs/muml_wa.js` gives the same prompt reading, tokens
 - The table is kept in its own files: `src/terai_router/muml_wa/data/markov.json` (with a `license` entry) and `docs/muml_wa_table.js` (license header; the web page loads it as a separate file instead of inlining it). The full GPL-3.0 text is next to each file (`LICENSE-GPL-3.0.txt`). The table stores counts only (which pitch, chord and rhythm follows which); no tune is stored.
 - If you share the table or a changed version, keep the attribution and the GPL-3.0 license. Details: `DATA_LICENSE` and `NOTICE` in the repo.
 
+## MuML 1.0 network writer (v0.15.0)
+
+Since [v0.15.0](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0) MuML 1.0 WA writes notes with the trained MuML 1.0 network. Markov v1 is only the fallback.
+
+- **Model.** Decoder-only transformer, 4 layers, d_model 256, 4 heads, context 512, 163 tokens, 3,332,352 parameters, trained from scratch on the Nottingham tunes (30 epochs, best val loss 1.3780). Weights `docs/muml-1.0-int8.bin` (int8, 3,421,372 bytes, val loss 1.3779), also attached to the release.
+- **Browser.** `docs/muml_wa_net.js` runs the network in the page (no server). The MuML tab has a Writer choice (MuML 1.0 network / Markov v1); weights download once; if they fail, Markov v1 writes the song and the tab says so.
+- **Python / CLI.** `terai muml-wa --setup` downloads and checks the weights; `--writer net|markov|auto`. Needs numpy.
+- **Same song everywhere.** Seeded sampling (temperature 0.9, top-p 0.95, grammar mask, key guard) gives the same notes in Python and JavaScript.
+- **Before/after** (10 prompts x 3 seeds): distinct 4-grams 0.757 -> 0.927, bars repeated 22.3% -> 1.2%, notes in key 97.6% -> 98.3%, ends on tonic 100% -> 26.7%, about 1.7 s per song in Python, 1.8 s for a 30-second waltz in the browser.
+- **Limits.** Almost no repeated bars, so no clear AABB parts; about a quarter of songs end on the tonic; folk-trained, so Rock changes only the arrangement.
+- **License.** Code MIT; weights learned from GPL-3.0 data, so GPL-3.0.
+
 ## MUML 1.0 HIQ (v0.13.0)
 
 MUML 1.0 HIQ makes real audio: a Thai or English prompt (and optional lyrics) in, an .mp3 or .wav out, on a CPU with 8 GB RAM, free and offline after the first download. It is built on other open models; the weights are not fine-tuned and are **not stored in the repository**. A prompt adapter turns Thai prompts into English music tags (genre, Thai instruments such as phin and khaen, mood) and moves BPM, length, key and meter into their own fields.

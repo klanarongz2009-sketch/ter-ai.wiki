@@ -57,6 +57,7 @@ temmo remix: cases=42 identical=42 diff=0
 - TTH text frontend (v0.10): `prepare()` and `chunk()` in `docs/tth.js` vs `terai_router.tth` on 850 texts (36 cases in `eval/tth_cases_v10.json` plus every Python chat reply above) with both ครับ and ค่ะ: 1,700/1,700 identical. See [[TTH]].
 - SANKPUP offline generator (v0.11): `generateSvg()` in `docs/sankpup.js` vs `terai_router.sankpup.offline` on 172 prompts (the 12 Gemma bench prompts, the TTH cases and the router test set) with seeds 0 to 3: 688/688 identical SVG. See [[SANKPUP]].
 - MuML 1.0 WA (v0.12): `docs/muml_wa.js` vs `terai_router.muml_wa` on 55 prompts: 330/330 identical (prompt reading, tokens, notes and `.mid` bytes), and the demo's `docs/muml_wa_table.js` equals `markov.json`. See [[MuML]].
+- MuML 1.0 network (v0.15.0): Python vs `docs/muml_wa_net.js` on 30 cases: 30/30 identical (tokens, notes, `.mid` bytes). Markov v1 parity still 330/330.
 - Temmo remix rules (prototype, not released): 42/42 cases identical between the browser and the server.
 
 ## MUML 1.0 HIQ (v0.13.0)
