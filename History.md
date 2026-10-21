@@ -31,7 +31,7 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 | 2026-10-10 | TERM_AI | Rule-based Python chatbot in a terminal on the VM | `term_ai.py` (VM only, never published) |
 | 2026-10-10 | TER-AI-0.5 | First own model: intent classifier, 149 samples, 11 intents | VM build log: leave-one-out accuracy 67.8% |
 | 2026-10-10 ~21:00 | TER-AI-0.6 | Typo normalizer, 15 intents, own Naive Bayes | 78/124 on the new test set (VM only) |
-| 2026-10-11 06:46 | TER-AI-0.6.1 | Became the active model on the VM | 81/124 (VM only) |
+| 2026-10-11 06:46 | TER-AI-0.6.1 | Router: new-intent model plus the v0.5 model as expert; became the active model on the VM | 81/124 (VM only) |
 | 2026-10-16 08:02 | v0.7.0 | First public commit: offline Thai intent router as a pip package | commit `27e9287`; 97.6% (121/124) |
 | 2026-10-16 15:00 | Demo and links | GitHub Pages demo and repository links | commit `3f24229` |
 | 2026-10-16 16:15 | v0.8.0 | Offline Thai Chat with tools, knowledge pack and memory | commits `4e24fd3`, `a06c752`, `eb5bc0d` |
@@ -68,12 +68,12 @@ Nothing from this phase is in the public repository. It lived in `/root/work/ter
 
 ### 2026-10-10 ~21:00: TER-AI-0.6
 
-- **Implementation.** Folder `v0.6/`: a typo normalizer built from a profile of how the maintainer actually types Thai (`build_typo_pairs.py`), 15 intents, and a Naive Bayes classifier written from scratch. Dataset: 28 of 188 real message segments labeled, the 149 v0.5 samples and 80 seed samples; 239 training and 124 test sentences.
-- **Validation** (124-sentence test set, build log): v0.6 **78/124**; v0.5 retrained on the same data 45/124; the shipped v0.5 model 72/124. On the maintainer's real messages 2/13 became 10/13. On the 73 test sentences that use the old intents, v0.6 scored 41/73 against 45/73 for retrained v0.5.
+- **Implementation.** Folder `v0.6/` (files written 21:09 to 21:16): a typo normalizer built from a profile of how the maintainer actually types Thai (`build_typo_pairs.py`), 15 intents, and a Naive Bayes classifier written from scratch. Dataset: 28 of 188 real message segments labeled, the 149 v0.5 samples and 80 seed samples; 239 training sentences (111 real, 60 from v0.5, 15 seed, 53 augmented) and 124 test sentences (36 real, 20 new-intent, 13 real messages from the maintainer, 11 seed, 44 from v0.5). Model: multinomial Naive Bayes on character 1 to 4-grams plus 2 to 4-grams of a consonant skeleton, alpha 0.3, chosen by cross-validation (`select_model.py`). A vowel-folding step in the normalizer was added after a first evaluation (`eval_report_before_vowelfold.md`).
+- **Validation** (124-sentence test set, build log): v0.6 **78/124**; v0.5 retrained on the same data 45/124; the shipped v0.5 model 72/124, which is almost all from the old-intent sentences (72/73) because it cannot output the 4 new intents. On the maintainer's real messages the shipped v0.5 scored 2/13 and v0.6 10/13. On the 73 test sentences that use the old intents, v0.6 scored 41/73 against 45/73 for retrained v0.5.
 
 ### 2026-10-11: TER-AI-0.6.1
 
-- **Implementation.** Folder `v0.6.1/`, a tuned candidate of v0.6.
+- **Implementation.** Folder `v0.6.1/` (files written 2026-10-11 04:02 to 04:09). Two experiment rounds (`exp_report.md`, `exp_report_round2.md`) picked a router (`router.py`): the main Naive Bayes model (character 1 to 4-grams, skeleton weight 1, alpha 0.3) decides first, and messages it routes to the old intents go to the v0.5 model as an expert. The config was chosen by a cross-validation rule, not by the test set.
 - **Validation.** 81/124 overall (v0.5: 45, v0.6: 78) and 44/73 on the old intents (v0.5: 45, v0.6: 41).
 - **Decision.** At 06:46 it became the active model of the terminal launcher, with rollback kept.
 
@@ -104,11 +104,11 @@ These decisions from 2026-10-16 shaped every later release:
 | | TER-AI v0.7.0 | Typhoon2 1B instruct (zero-shot) |
 |---|---|---|
 | Accuracy, frozen test set (124 sentences) | 97.6% (121/124) | 44.4% (55/124, 14 unparsed) |
-| Held-out set | 99.1% (111/112) | not measured |
-| Mean latency per message, CPU | 0.24 ms (1 thread) | 2,325 ms (8 threads) |
+| Accuracy, held-out set (112 sentences) | 99.1% (111/112) | 55.4% (62/112, 14 unparsed) |
+| Mean latency per message, CPU | 0.24 ms (1 thread) | 2,325.1 ms test, 2,445.8 ms held-out (8 threads) |
 | Model size | 1.1 MB | 2.49 GB download (1.24B params, float32) |
 
-  Baseline: `typhoon-ai/llama3.2-typhoon2-1b-instruct`, revision `7513a054`, greedy decoding, at most 6 new tokens, system prompt listing the 15 intents, AMD EPYC with 8 threads. The intent model has not changed since v0.7.0; the 2026-10-21 re-run of `training/evaluate.py` still gives 121/124 (0.169 ms) and 111/112 (0.209 ms).
+  Baseline: `typhoon-ai/llama3.2-typhoon2-1b-instruct`, revision `7513a054`, greedy decoding, at most 6 new tokens, system prompt listing the 15 intents, AMD EPYC with 8 threads, run on 2026-10-16 before the first commit (`bench/typhoon_run2.log`; a first, partial run logged 2,418.0 ms on the test set and was replaced). The intent model has not changed since v0.7.0; the 2026-10-21 re-run of `training/evaluate.py` published in the README still gives 121/124 (0.167 ms) and 111/112 (0.213 ms).
 
 - **Follow-ups the same day.** [`3f24229`](https://github.com/klanarongz2009-sketch/terai-router/commit/3f24229) (15:00) added the repository and demo links; the GitHub Pages demo went live at https://klanarongz2009-sketch.github.io/terai-router/. [`c091cbe`](https://github.com/klanarongz2009-sketch/terai-router/commit/c091cbe) (15:12) documented install from GitHub and mobile-friendly CLI examples.
 
@@ -127,7 +127,7 @@ These decisions from 2026-10-16 shaped every later release:
 
 ### Wiki (2026-10-16 18:19)
 
-Wiki commit `a8d450a` "Wiki: TER-AI v0.9.0 documentation (12 pages, sidebar, footer)": Home, Getting-Started, Chat, Router, Web-Demo, Web-Search, Knowledge-Pack, Evaluation, GET-IDEAS, Roadmap, Domain, FAQ, plus `_Sidebar` and a "Made with Sesame" footer. Commit `a4543ac` (18:19) linked the README to the wiki. Later pages: TTH, SANKPUP and MuML (with v0.10.0 to v0.13.0) and this page.
+Wiki commit `a8d450a` "Wiki: TER-AI v0.9.0 documentation (12 pages, sidebar, footer)": Home, Getting-Started, Chat, Router, Web-Demo, Web-Search, Knowledge-Pack, Evaluation, GET-IDEAS, Roadmap, Domain, FAQ, plus `_Sidebar` and a "Made with Sesame" footer. Commit `a4543ac` (18:19) linked the README to the wiki. At 18:21 commit `b006ae4` corrected the knowledge-pack transfer size on the wiki to 2.8 MB. Later pages: TTH, SANKPUP and MuML (with v0.10.0 to v0.13.0) and this page.
 
 ## Pause: credits ran out (2026-10-17 to 2026-10-21)
 
@@ -183,7 +183,7 @@ Commits [`40fe086`](https://github.com/klanarongz2009-sketch/terai-router/commit
 
 - **Proposal.** Temmo 1.0 is the maintainer's idea for an AI that builds complete, playable indie games, not mockups.
 - **Implementation.** Commit [`ff00b99`](https://github.com/klanarongz2009-sketch/terai-router/commit/ff00b99) (12:38) "Temmo 1.0 prototype (not released)": a game pipeline with local Gemma 4 by default and bring-your-own-key as an option, shown as a Temmo tab in the web demo. Remix commits [`f14294d`](https://github.com/klanarongz2009-sketch/terai-router/commit/f14294d), [`308449f`](https://github.com/klanarongz2009-sketch/terai-router/commit/308449f) and [`92b903a`](https://github.com/klanarongz2009-sketch/terai-router/commit/92b903a) (13:13 to 13:26) taught the remix rules English word order (for example "pink background, blue walls, faster enemies, more levels").
-- **Validation.** Temmo remix parity 42/42 (reported with v0.13.0).
+- **Validation.** Temmo remix parity 42/42 (reported with v0.13.0). The README shows one sample game built locally with Gemma 4 E2B.
 - **Status.** Not tagged, not released, no Temmo server. A second Temmo task (community features and a free-tier queue) stopped when its budget ran out; its full-repo test run and commit are still to do.
 
 ### v0.13.0: MUML 1.0 HIQ, text-to-music audio on CPU (20:30)
@@ -209,7 +209,8 @@ Commits [`40fe086`](https://github.com/klanarongz2009-sketch/terai-router/commit
   After the fade fix the song tail dropped from -23.8 dB to -73.1 dB.
 - **Licenses.** No weights are in the repository; `--setup` downloads them. ACE-Step 1.5, acestep.cpp and yue2.cpp are MIT; YuE2-3B and its VAE are CC-BY-NC-4.0; Qwen3-Embedding-0.6B is Apache-2.0. Songs made with yue2 (the Thai default) or split are non-commercial only; the CLI warns before each such render. NOTICE item 13 added PyThaiNLP (Apache-2.0).
 - **Validation.** pytest 293 passed, 4 skipped. Parity: router 607 no diff, chat 790/790, web 24/24, TTH 1,700/1,700, SANKPUP 688/688, MuML WA 330/330, Temmo remix 42/42. `training/evaluate.py`: 121/124 and 111/112. A fresh venv installed from `@v0.13.0` reported `__version__` 0.13.0.
-- **Known limits.** CPU only and slow (about 15 minutes per 30 s of Thai song); Thai lyrics are only partly intelligible.
+- **Known limits.** CPU only and slow: the release notes say about 15 minutes per 30 s of Thai song, and README.th.md says a 90 s Thai request takes about 25 minutes (the measured run was 24:53). Thai lyrics are only partly intelligible.
+- **Plan versus implementation.** The MuML family plan described HIQ as fine-tuned from another model. The shipped v0.13.0 does not fine-tune anything: docs/MUML-HIQ.md says the weights are not fine-tuned and HIQ is tuned only at the conditioning level (the prompt and lyrics adapter). A LoRA on the ACE-Step DiT was not run: the turbo DiT has 2,394M parameters (9.58 GB in fp32, more than the 8 GB VM), and this CPU has AVX2 only, so bf16 training would be emulated. acestep.cpp can load a PEFT LoRA trained elsewhere later. NOTICE states HIQ does not fine-tune or redistribute the weights.
 
 ## Phase 3: project notice (2026-10-22)
 
@@ -238,7 +239,7 @@ Nothing in this section is in a release.
 | Item | Stage | What exists |
 |---|---|---|
 | MuML 1.0, own music model | Implementation and validation on the VM; not integrated | Trained from scratch on the Nottingham data: 3,332,352 parameters, 957 training and 50 validation tunes, 30 epochs, best validation loss 1.3780, 55.1 minutes on CPU. MuML 1.0 WA still uses Markov v1. |
-| TTH named voices (6 male, 3 female) | Prototype on the VM | Voices mixed from the 12 Wayu style vectors; not in the repository. An overnight check put CER at 0 for all 21 voices on a neutral sentence; Whisper misheard 4 of the English voice names. |
+| TTH named voices (6 male, 3 female) | Prototype on the VM | Requested 2026-10-17. Recipes made in the 2026-10-21 night shift: each name is a weighted sum of Wayu base-voice style vectors, with speed as the weighted sum of the base speeds. The first hand-made set was rejected (somchai/freets timbre cosine 0.9696, closer than any two shipped voices, whose maximum is 0.8474); a search brought the worst male pair to 0.8843. With only 4 male base voices, 6 male voices stay near 0.88. Not in the repository. A 2026-10-22 check put CER at 0 for all 21 voices on a neutral sentence; Whisper misheard 4 of the English voice names. |
 | TTH-MTL (multilingual TTH) | Proposal plus a measurement | The maintainer's order: fine-tune from ElevenLabs, else Gemini TTS, else k2-fsa/OmniVoice. A CPU test measured OmniVoice CER 0.0101 (RTF 53.1, 4,147 MB) and Wayu2 CER 0.0067 (RTF 7.79, 1,719 MB). No code in the repository. |
 | Temmo 1.0 | Prototype in the demo | See above; no release, no server. |
 | SANKPUP open items | Proposal | Prompt-match rubric and blank-render guard (issue #5). |
@@ -268,7 +269,10 @@ The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in e
 - **Issue #5 dates.** The issue was opened on 2026-10-20, but its body cites the v0.11.0 release of 2026-10-21. The body was edited on 2026-10-21 (last update 02:42Z), so the text is newer than the creation date.
 - **No tags before v0.10.0.** v0.7.0, v0.8.0 and v0.9.0 exist only as commit messages, README text and logs. The CHANGELOG starts at v0.10.0.
 - **TTH and SANKPUP dates.** Both were first built on 2026-10-17 but released on 2026-10-21 because of the credit pause. Their release date is 2026-10-21.
-- **TER-AI-0.5 accuracy.** The VM log gives two numbers for v0.5 on the 124-sentence set: 72/124 for the model as first shipped and 45/124 when retrained on the v0.6 data. Later comparisons use 45/124.
+- **TER-AI-0.5 accuracy.** The VM reports give two numbers for v0.5 on the 124-sentence set: 72/124 for the model as first shipped (72/73 on the old intents, 0 on the new ones) and 45/124 when retrained on the v0.6 training split. Later comparisons use 45/124.
+- **NOTICE heading.** NOTICE still titles its HIQ section "MUML 1.0 HIQ (text-to-music audio, prototype, not released)", although v0.13.0 released it.
+- **MUML 1.0 HIQ fine-tune.** Planned as a fine-tune, shipped without one (see v0.13.0).
+- **TTH named-voice spec.** The chat log of 2026-10-17 says a spec file was written, but the 2026-10-21 night shift found no such file and recreated it.
 - **v0.7.0 pytest count.** Not found in any source read for this page.
 
 ## Sources
@@ -278,5 +282,6 @@ Read in full for this page:
 - Repository at `c2cac26`/`372cb32`: git log of all branches and tags, CHANGELOG.md, README.md, README.th.md, NOTICE, DATA_LICENSE, PROJECT_NOTICE.md, docs/MUML-HIQ.md, `bench/typhoon_results.json`.
 - GitHub Releases v0.10.0 to v0.13.0 and issues #1 to #5 with their comments (GitHub REST API).
 - All existing wiki pages and the wiki git log.
-- Development VM: project memory items and changelog, the Terminal AI folder (`term_ai.py`, `v0.6/`, `v0.6.1/`, `ROADMAP.md`, `FAQ-draft.md`), task and chat logs from 2026-10-10 to 2026-10-22, and the 2026-10-22 night-shift run.
+- Repository files also read in full: PROJECT_NOTICE.th.md, `bench/typhoon_run2.log`.
+- Development VM: project memory items and changelog; the Terminal AI folder (`term_ai.py`, `ROADMAP.md`, `FAQ-draft.md`; in `v0.6/` and `v0.6.1/` the eval reports, experiment reports, dataset info, model-selection report, typo-robustness report, model configs and router; `v0.8/`, which holds only the Wikipedia download cache; `release/`, with the Typhoon benchmark logs and the v0.12.0 staging copy); task and chat logs from 2026-10-10 to 2026-10-22; all night-shift runs (2026-10-15, 16, 17, 21 and 22).
 - A live DNS query for `terai.eu.org` on 2026-10-22.
