@@ -79,14 +79,29 @@ Measured 2026-10-21 on 8 vCPU, 8 GB RAM, no GPU, with `/usr/bin/time -v`. Thai t
 
 The TER-AI-0.5 intent model inside TERM AI: leave-one-out 101/149 (67.8%) on its 149 training sentences (`python -m terai_router.term_ai.intent_model eval`). No held-out set exists for this model. The model file is byte-identical to the 2026-10-10 original and the tests rebuild it exactly from its data. See [[TERM-AI]].
 
+## TERAI1BETA (v0.16.0)
+
+`python eval/brain_eval.py --engine both` on `eval/terai1beta_cases_v15.json` (52 cases), Gemma 4 E2B Q4_0, 4 threads, busy CPU:
+
+| | Rule chat | TERAI1BETA |
+|---|---|---|
+| Answer correct (30) | 22/30 | 30/30 |
+| Hallucination (52) | 1/52 | 1/52 |
+| "I don't know" with no source (10) | 9/10 | 9/10 |
+| Varied small talk (12) | 6/12 | 12/12 |
+| Latency p50 / p95 | under 1 ms | 15.9 s / 46.2 s |
+| Peak RAM | 84 MB | 4.7 GB |
+
+`python eval/vision_eval.py` on 12 images in `eval/vision/` (14 checks): text CER mean 0.150 (Thai 0.165), 4/8 exact; questions 5/6 (wrong: highest month in a bar chart); 35.8 s per image (p50); peak RAM 4.9 GB.
+
 ## Unit tests
 
 ```
 $ PYTHONPATH=src pytest -q
-347 passed, 4 skipped in 19.29s
+367 passed, 6 skipped in 74.77s
 ```
 
-The 4 skipped tests make real speech or run real models and are opt-in.
+The 6 skipped tests make real speech or run real models and are opt-in.
 
 Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_sankpup.py`, `test_sankpup_js_parity.py`, `test_tth.py`, `test_tth_js_parity.py`, `test_tth_real.py`, `test_websearch.py`. The web search tests mock the network. The TTH tests need no model; `test_tth_real.py` makes real Wayu speech and runs only with `TERAI_TTH_REAL=1` (the skipped one).
 

@@ -64,12 +64,14 @@
 - Automatic language detection before the intent model, including mixed Thai-English messages.
 - It must stay small and run offline on CPU.
 
-## Later: optional language model backend (v1.x)
+## Done early: optional language model backend (TERAI1BETA, v0.16.0)
+
+Shipped in v0.16.0 as the optional chat model TERAI1BETA (Gemma 4 E2B), at the maintainer's request, ahead of the plan below. The repository's 1.0 criteria are unchanged. Original plan, kept for the record:
 
 - TER-AI keeps doing routing, tools, memory, retrieval and web search (the facts). An optional small model only rewrites those facts into more natural Thai, grounded in them.
 - Candidates: Gemma 3 (270M, 1B), small Qwen models, Typhoon2 (1B, 3B), compared on the same Thai chat eval for naturalness, hallucination, latency and RAM.
 - Optional install, offline on CPU (quantized), with plain TER-AI as the fallback. Each backend's license will be added to the repo, and the README will say which parts are ours.
-- The 0.x line stays TER-AI only. Backend work happens only in 1.x.
+- ~~The 0.x line stays TER-AI only. Backend work happens only in 1.x.~~ Changed in v0.16.0: the backend is optional, so the rule chat stays the default without it.
 
 ## Web chat
 

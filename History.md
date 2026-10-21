@@ -19,6 +19,7 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 - [Phase 2: speech, pictures and music (2026-10-21)](#phase-2-speech-pictures-and-music-2026-10-21)
 - [Phase 3: project notice (2026-10-22)](#phase-3-project-notice-2026-10-22)
 - [Phase 4: TERM AI comes back as a limited-time trial (2026-10-22)](#phase-4-term-ai-comes-back-as-a-limited-time-trial-2026-10-22)
+- [Phase 5: TERAI1BETA, the chat model (2026-10-22)](#phase-5-terai1beta-the-chat-model-2026-10-22)
 - [Side projects around the repository](#side-projects-around-the-repository)
 - [Planned, not shipped](#planned-not-shipped)
 - [Version and test numbers over time](#version-and-test-numbers-over-time)
@@ -50,9 +51,10 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 | 2026-10-22 03:15 to 03:44 | Project notice | PROJECT_NOTICE.md and .th.md | commits `59239cf`, `f73b7cf`, `7a1f7e5`, `372cb32` |
 | 2026-10-22 04:53 | v0.14.0 | TERM AI, the original Terminal AI, back as a limited-time trial until 2027-01-01 00:00:00 (UTC+7) | tag `v0.14.0` -> `0e2a5e5`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.14.0), pinned [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) |
 | 2026-10-22 05:57 | v0.15.0 | MuML 1.0 WA writes notes with the trained MuML 1.0 network (Markov v1 only as fallback); model id separate from the repository version | tag `v0.15.0` -> `c416ad2`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0) |
+| 2026-10-22 06:24 | v0.16.0 | Model TERAI1BETA: local Gemma 4 writes chat replies with the rules as tools, grounding check, image reading; model ids separate from the repository version, written down in `versions.py` | tag `v0.16.0` -> `36ff01d`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.16.0) |
 | 2027-01-01 00:00 (UTC+7) | TERM AI removal (planned) | The trial ends; `terai term` stops running and TERM AI is removed from `main` | [[TERM-AI]] (Removal) |
 
-21 milestones in total: 4 before the public repository, 17 from the first public commit on (v0.15.0 included), plus the planned TERM AI removal on 2027-01-01.
+22 milestones in total: 4 before the public repository, 18 from the first public commit on (v0.16.0 included), plus the planned TERM AI removal on 2027-01-01.
 
 ## Phase 0: Terminal AI on the VM (2026-10-10 to 2026-10-11)
 
@@ -238,6 +240,14 @@ Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit
 - **Validation.** Distinct 4-grams 0.757 -> 0.927, bars repeated 22.3% -> 1.2%, notes in key 97.6% -> 98.3%, ends on tonic 100% -> 26.7%. pytest 353 passed, 4 skipped; parity Markov v1 330/330, network 30/30.
 - **Release order.** Planned after TERAI1BETA; released first because the TERAI1BETA task had stopped. TERAI1BETA moves to the next version.
 
+## Phase 5: TERAI1BETA, the chat model (2026-10-22)
+
+- **Request.** The maintainer said TERAI, Temmo and MUML 1.0 still answered as if from a script, asked that the AI can read images, and that the TER-AI model version be separate from the repository version: the repository stays 0.X.Y with its 1.0 criteria unchanged, and the model is called TERAI1BETA.
+- **What changed.** `src/terai_router/brain/`: Gemma 4 E2B (QAT Q4_0 GGUF, CPU, llama-cpp-python) writes the reply; the old rules (calculator, date and time, units, memory, Thai Wikipedia pack, optional web search) are its tools; a grounding check allows only numbers from a tool result, the user's message or memory, with one retry and then the rule answer. Image reading through the Gemma 4 vision projector: `terai chat --image`, `terai vision`. Weights (about 4.3 GB) download with `terai chat --setup`, never committed. The web demo keeps the rule chat.
+- **Validation.** Fixed set of 52 cases: correct 22/30 -> 30/30, hallucination 1/52 -> 1/52, "I don't know" with no source 9/10 -> 9/10, varied small talk 6/12 -> 12/12; latency p50 15.9 s, p95 46.2 s on a busy CPU (load about 15 on 8 cores); peak RAM 4.7 GB. Vision on 12 test images: text CER 0.150 (Thai 0.165), 4/8 exact, questions 5/6. pytest 367 passed, 6 skipped; all parity suites unchanged.
+- **Release.** v0.16.0 on 2026-10-22 06:24 (UTC+7), tag -> [`36ff01d`](https://github.com/klanarongz2009-sketch/terai-router/commit/36ff01dd815a9bc3dea1d1008f0b8513205bb688). Planned as v0.15.0; MuML 1.0 WA took that number first.
+- **Roadmap change.** The roadmap had said a language model backend would come only in 1.x. The maintainer asked for it now, so it shipped in 0.x as an optional model; the repository's 1.0 criteria did not change.
+
 ## Side projects around the repository
 
 ### GET IDEAS, the ideas bot
@@ -284,8 +294,9 @@ The next free release number is v0.15.0.
 | v0.13.0 | 293 passed, 4 skipped | + Temmo remix 42/42 |
 | v0.14.0 | 347 passed, 4 skipped | same as v0.13.0; + TERM AI leave-one-out 101/149 |
 | v0.15.0 | 353 passed, 4 skipped | same as v0.14.0; + MuML 1.0 network 30/30 |
+| v0.16.0 | 367 passed, 6 skipped | same as v0.15.0; + TERAI1BETA brain eval 30/30, vision 5/6 questions |
 
-The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in every version from v0.7.0 to v0.15.0.
+The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in every version from v0.7.0 to v0.16.0.
 
 ## Known gaps and conflicts between sources
 
