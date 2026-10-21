@@ -34,7 +34,7 @@ More detail, subsets and the Typhoon comparison: [Router](Router).
 
 ## Parity: JavaScript vs Python
 
-The browser demo runs JavaScript ports (`docs/terai.js`, `docs/chat.js`, `docs/tth.js`). `python eval/parity.py` runs both versions on the same inputs with a fixed clock and seed. Output on 2026-10-17 (v0.10.0):
+The browser demo runs JavaScript ports (`docs/terai.js`, `docs/chat.js`, `docs/tth.js`). `python eval/parity.py` runs both versions on the same inputs with a fixed clock and seed. Output on 2026-10-21 (v0.13.0):
 
 ```
 n=607 intent_diff=0 normalized_diff=0 max_confidence_diff=6.66e-16
@@ -48,6 +48,7 @@ tth frontend: texts=850 checks=1700 identical=1700 diff=0
 sankpup offline: prompts=172 checks=688 identical=688 diff=0
 muml wa: prompts=55 checks=330 identical=330 diff=0
 muml wa: docs/muml_wa_table.js matches markov.json and has the GPL-3.0 header: True
+temmo remix: cases=42 identical=42 diff=0
 ```
 
 - Router: 607 sentences, same intent and normalized text, max confidence difference 6.66e-16.
@@ -56,13 +57,31 @@ muml wa: docs/muml_wa_table.js matches markov.json and has the GPL-3.0 header: T
 - TTH text frontend (v0.10): `prepare()` and `chunk()` in `docs/tth.js` vs `terai_router.tth` on 850 texts (36 cases in `eval/tth_cases_v10.json` plus every Python chat reply above) with both ครับ and ค่ะ: 1,700/1,700 identical. See [[TTH]].
 - SANKPUP offline generator (v0.11): `generateSvg()` in `docs/sankpup.js` vs `terai_router.sankpup.offline` on 172 prompts (the 12 Gemma bench prompts, the TTH cases and the router test set) with seeds 0 to 3: 688/688 identical SVG. See [[SANKPUP]].
 - MuML 1.0 WA (v0.12): `docs/muml_wa.js` vs `terai_router.muml_wa` on 55 prompts: 330/330 identical (prompt reading, tokens, notes and `.mid` bytes), and the demo's `docs/muml_wa_table.js` equals `markov.json`. See [[MuML]].
+- Temmo remix rules (prototype, not released): 42/42 cases identical between the browser and the server.
+
+## MUML 1.0 HIQ (v0.13.0)
+
+Measured 2026-10-21 on 8 vCPU, 8 GB RAM, no GPU, with `/usr/bin/time -v`. Thai test song: 4 lyric lines, seed 42. CER uses the Thai ASR `airesearch/wav2vec2-large-xlsr-53-th` on the mixed song (music not separated), so it is a rough intelligibility signal, not a lyrics score.
+
+| Run | Wall time | Peak RSS | CER | Lyric words heard |
+|---|---|---|---|---|
+| yue2, no `--duration` (90 s planned; ended on its own at 50.6 s, 2.5 s fade-out) | 24:53 | 2.93 GB | 0.8598 | 14/30, from all 4 lines |
+| yue2, `--duration 30` (before the fade-out fix, cut mid-phrase) | 14:03 | 2.93 GB | 0.9065 | 4/30 |
+| split (ACE-Step instrumental + TTH Wayu speech, not singing) | 5:44 | 3.33 GB | 0.2430 | 20/30 |
+| English song on ACE-Step (floor: no Thai in it) | - | - | 0.8131 | 3/30 |
+
+- Fade-out on the 90 s run: the last 0.25 s went from -23.8 dB to -73.1 dB.
+- Clean-machine `--setup`: yue-synth built in 36 s; the downloaded GGUF files match the reference SHA-256.
+- `python eval/muml_hiq_bench.py` renders the test prompts (needs `--setup` first). More tables: `docs/MUML-HIQ.md` in the repo.
 
 ## Unit tests
 
 ```
-$ pytest -q
-169 passed, 1 skipped in 33.69s
+$ PYTHONPATH=src pytest -q
+293 passed, 4 skipped in 16.11s
 ```
+
+The 4 skipped tests make real speech or run real models and are opt-in.
 
 Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_sankpup.py`, `test_sankpup_js_parity.py`, `test_tth.py`, `test_tth_js_parity.py`, `test_tth_real.py`, `test_websearch.py`. The web search tests mock the network. The TTH tests need no model; `test_tth_real.py` makes real Wayu speech and runs only with `TERAI_TTH_REAL=1` (the skipped one).
 

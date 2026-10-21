@@ -41,6 +41,13 @@
 - Note writer: Markov v1 (seeded Markov chain from the Nottingham tunes), not the trained MuML 1.0 model yet; same interface so the model can replace it.
 - License: code MIT; the note table is GPL-3.0 data in its own files (Nottingham dataset). JavaScript vs Python 330/330; 169 tests. See [[MuML]].
 
+### v0.13.0: MUML 1.0 HIQ, text-to-music audio on CPU
+
+- `terai muml --hiq`: a Thai or English prompt (and optional lyrics) becomes an .mp3 or .wav, offline after `--setup`. Built on other open models; weights not fine-tuned and not stored in the repo.
+- Engines: ACE-Step 1.5 for instrumentals and English songs; YuE2-3B for Thai lyrics (default); `split` = ACE-Step instrumental + TTH Wayu speech.
+- `--fade-out` for songs cut at the requested length, song length sized from the lyrics for yue2, and a `--setup` that checks git, cmake and a C++ compiler before downloading.
+- Thai song on yue2: 24:53, peak RSS 2.93 GB, CER 0.8598, 14/30 lyric words. Songs from yue2 or split are non-commercial only (CC-BY-NC-4.0). 293 tests. See [[MuML]] and [[Evaluation]].
+
 ## Next: v1.0, more languages
 
 - Languages other than Thai, starting with English.

@@ -10,8 +10,9 @@ It has two parts:
 - **SANKPUP** (since v0.11.0). Pictures from code: a local Gemma 4 model (or a built-in offline generator) writes SVG, which is sanitized and rendered to PNG or JPG. A workflow, not an image model; local only, no cloud API. `terai sankpup "แมวสีส้มนั่งบนดวงจันทร์" -o cat.png`. See [[SANKPUP]].
 
 - **MuML 1.0 WA** (since v0.12.0). Music in the browser: a Thai or English prompt becomes a short Folk or Rock song, played with the Web Audio API, downloadable as `.wav` and `.mid`. The note writer is Markov v1, not the trained MuML 1.0 model yet. Code MIT, note table GPL-3.0 (built from the Nottingham dataset). See [[MuML]].
+- **MUML 1.0 HIQ** (since v0.13.0). Real audio on a CPU: `terai muml --hiq "prompt" [--lyrics file] -o song.mp3` makes an .mp3 or .wav from a Thai or English prompt. ACE-Step 1.5 (MIT) for instrumentals and English songs, YuE2-3B (CC-BY-NC-4.0, non-commercial) for Thai lyrics; weights download once with `terai muml --hiq --setup`, none are in the repo. Slow on CPU, Thai lyrics only partly intelligible. See [[MuML]].
 
-Current version: **0.12.0**.
+Current version: **0.13.0**.
 
 The name: TER comes from the Thai word "เธอ" (you), and it works both ways. TER-AI calls the user เธอ, and the user calls TER-AI เธอ.
 
