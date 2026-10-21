@@ -22,6 +22,13 @@
 - Web search switch in the browser demo, off by default.
 - Mocked-web parity between JavaScript and Python (24/24 turns).
 
+### v0.10.0: TTH, Thai speech
+
+- `terai tth`, `TTH(...).synthesize(...)`: local Wayu-Paxa-TTS-Edge (weights downloaded from Hugging Face at runtime, CC-BY-NC-4.0) with edge-tts fallback, as optional extras `tth` and `tth-edge`.
+- Thai text frontend (numbers, times, versions, maths, abbreviations, acronyms, ครับ/ค่ะ) and 90-character chunking, the same in Python and JavaScript.
+- `terai chat --speak` and the Speak replies (TTH) switch in the browser demo (Web Speech API th-TH, off by default).
+- Frontend parity between JavaScript and Python (1,700/1,700); 108 tests. See [[TTH]].
+
 ## Next: v1.0, more languages
 
 - Languages other than Thai, starting with English.

@@ -6,6 +6,7 @@ It has two parts:
 
 - **Intent router.** Reads one Thai (or Thai-English) message, fixes common typos and speech-to-text errors, and returns one of 15 intents with a confidence score. Model v0.7.0, 1.1 MB, 97.6% (121/124) on the frozen test set.
 - **Chat** (since v0.8.0). An offline Thai chat that answers with real tools (calculator, date and time, unit conversion, random), answers knowledge questions from a bundled Thai Wikipedia pack (8,192 articles) with the source named, remembers what the user tells it, and says it does not know instead of guessing. Since v0.9.0 it can also search Wikipedia, but only when you turn that on.
+- **TTH** (since v0.10.0). Thai text-to-speech: `terai tth "ข้อความ" -o out.wav`, `terai chat --speak`, and a Speak replies switch in the web demo. Local engine Wayu-Paxa-TTS-Edge (open weights by Paxa Labs, CC-BY-NC-4.0, non-commercial) with edge-tts as the online fallback; both optional. See [[TTH]].
 
 Current version: **0.9.0**.
 

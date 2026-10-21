@@ -34,7 +34,7 @@ More detail, subsets and the Typhoon comparison: [Router](Router).
 
 ## Parity: JavaScript vs Python
 
-The browser demo runs JavaScript ports (`docs/terai.js`, `docs/chat.js`). `python eval/parity.py` runs both versions on the same inputs with a fixed clock and seed. Output on 2026-10-16:
+The browser demo runs JavaScript ports (`docs/terai.js`, `docs/chat.js`, `docs/tth.js`). `python eval/parity.py` runs both versions on the same inputs with a fixed clock and seed. Output on 2026-10-17 (v0.10.0):
 
 ```
 n=607 intent_diff=0 normalized_diff=0 max_confidence_diff=6.66e-16
@@ -44,20 +44,22 @@ chat chat_regress_v08.json: turns=16 identical=16 diff=0
 chat chat_parity_probe_v08.json: turns=641 identical=641 diff=0
 chat total: turns=790 identical=790 diff=0
 web (mocked) chat_web_v09.json: turns=24 identical=24 diff=0 web_answers=8
+tth frontend: texts=850 checks=1700 identical=1700 diff=0
 ```
 
 - Router: 607 sentences, same intent and normalized text, max confidence difference 6.66e-16.
 - Chat: 790/790 turns identical (the parity run counts every turn, including turns the chat eval does not score, so its turn counts differ from the table above).
 - Web search, mocked: 24/24 turns identical. Both versions get the same recorded MediaWiki API responses (`eval/web_fixtures_v09.json`); one of the 8 conversations simulates being offline.
+- TTH text frontend (v0.10): `prepare()` and `chunk()` in `docs/tth.js` vs `terai_router.tth` on 850 texts (36 cases in `eval/tth_cases_v10.json` plus every Python chat reply above) with both ครับ and ค่ะ: 1,700/1,700 identical. See [[TTH]].
 
 ## Unit tests
 
 ```
 $ pytest -q
-63 passed in 5.11s
+108 passed, 1 skipped in 6.21s
 ```
 
-Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_websearch.py`. The web search tests mock the network.
+Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_tth.py`, `test_tth_js_parity.py`, `test_tth_real.py`, `test_websearch.py`. The web search tests mock the network. The TTH tests need no model; `test_tth_real.py` makes real Wayu speech and runs only with `TERAI_TTH_REAL=1` (the skipped one).
 
 ## Run it yourself
 
