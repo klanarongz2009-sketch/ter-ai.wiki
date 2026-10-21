@@ -18,6 +18,7 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 - [Pause: credits ran out (2026-10-17 to 2026-10-21)](#pause-credits-ran-out-2026-10-17-to-2026-10-21)
 - [Phase 2: speech, pictures and music (2026-10-21)](#phase-2-speech-pictures-and-music-2026-10-21)
 - [Phase 3: project notice (2026-10-22)](#phase-3-project-notice-2026-10-22)
+- [Phase 4: TERM AI comes back as a limited-time trial (2026-10-22)](#phase-4-term-ai-comes-back-as-a-limited-time-trial-2026-10-22)
 - [Side projects around the repository](#side-projects-around-the-repository)
 - [Planned, not shipped](#planned-not-shipped)
 - [Version and test numbers over time](#version-and-test-numbers-over-time)
@@ -221,7 +222,7 @@ Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit
 ## Phase 4: TERM AI comes back as a limited-time trial (2026-10-22)
 
 - **Request.** The maintainer asked to launch TERM AI in the repository for people to try for a limited time, and to remove it on 2027-01-01 at 00:00:00.
-- **What "TERM AI" is.** The Phase 0 program: `term_ai.py` with its regex rules and the TER-AI-0.5 intent model (character 1-3-gram Naive Bayes, 149 training sentences, 11 intents, leave-one-out 101/149). The later VM versions (TER-AI-0.6 and 0.6.1) were not shipped, because they were trained with real chat messages; the 0.5 data was written for the project.
+- **What "TERM AI" is.** The Phase 0 program: `term_ai.py` with its regex rules and the TER-AI-0.5 intent model (character 1-3-gram Naive Bayes, 149 training sentences, 11 intents, leave-one-out 101/149). The later VM versions (TER-AI-0.6 and 0.6.1) were not shipped: 0.6.1 was trained partly on real chat messages, while the 0.5 data was written for the project, so 0.5 is the version that can be published.
 - **Implementation.** `src/terai_router/term_ai/` (bot, intent model, trial clock, data) and `terai term`. Rules, replies and thresholds are the original ones; `model.json` is byte-identical to the 2026-10-10 file and the tests rebuild it exactly from `train_data.json`. Output on the same 14 test messages was compared with the original program: identical apart from the display name.
 - **Time limit.** Fixed end `2027-01-01 00:00:00` at UTC+7. Before it a one-line notice; at and after it a clear message and exit code 3, nothing written; the Python API raises `TrialEnded`. Not added to the web demo (Thai-only replies, English-only demo UI). See [[TERM-AI]].
 - **Validation.** 54 new tests with an injected clock (one microsecond before, exactly at, after, the same instants in UTC and UTC-5, a session crossing midnight). pytest 347 passed, 4 skipped; parity unchanged; frozen 121/124, held-out 111/112. Installed from the tag in a fresh venv: version 0.14.0, `terai term "คำนวณ (12+8)*3"` answered `(12+8)*3 = 60`.
