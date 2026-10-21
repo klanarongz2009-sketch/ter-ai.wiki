@@ -28,7 +28,7 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 
 | Date (ICT) | Version / event | What changed | Evidence |
 |---|---|---|---|
-| 2026-10-10 | TERM_AI | Rule-based Python chatbot in a terminal on the VM | `term_ai.py` (VM only, never published) |
+| 2026-10-10 | TERM_AI | Rule-based Python chatbot in a terminal on the VM | `term_ai.py` (VM only until v0.14.0 published it as the TERM AI limited-time trial) |
 | 2026-10-10 | TER-AI-0.5 | First own model: intent classifier, 149 samples, 11 intents | VM build log: leave-one-out accuracy 67.8% |
 | 2026-10-10 ~21:00 | TER-AI-0.6 | Typo normalizer, 15 intents, own Naive Bayes | 78/124 on the new test set (VM only) |
 | 2026-10-11 06:46 | TER-AI-0.6.1 | Router: new-intent model plus the v0.5 model as expert; became the active model on the VM | 81/124 (VM only) |
@@ -47,8 +47,10 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 | 2026-10-21 12:38 | Temmo prototype | Game tab in the web demo, not released | commit `ff00b99` |
 | 2026-10-21 20:30 | v0.13.0 | MUML 1.0 HIQ, text-to-music audio on CPU | tag `v0.13.0` -> `c2cac26`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.13.0) |
 | 2026-10-22 03:15 to 03:44 | Project notice | PROJECT_NOTICE.md and .th.md | commits `59239cf`, `f73b7cf`, `7a1f7e5`, `372cb32` |
+| 2026-10-22 04:53 | v0.14.0 | TERM AI, the original Terminal AI, back as a limited-time trial until 2027-01-01 00:00:00 (UTC+7) | tag `v0.14.0` -> `0e2a5e5`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.14.0), pinned [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) |
+| 2027-01-01 00:00 (UTC+7) | TERM AI removal (planned) | The trial ends; `terai term` stops running and TERM AI is removed from `main` | [[TERM-AI]] (Removal) |
 
-19 milestones in total: 4 before the public repository, 15 from the first public commit on.
+20 milestones in total: 4 before the public repository, 16 from the first public commit on (v0.14.0 included), plus the planned TERM AI removal on 2027-01-01.
 
 ## Phase 0: Terminal AI on the VM (2026-10-10 to 2026-10-11)
 
@@ -216,6 +218,16 @@ Commits [`40fe086`](https://github.com/klanarongz2009-sketch/terai-router/commit
 
 Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit/59239cf), [`f73b7cf`](https://github.com/klanarongz2009-sketch/terai-router/commit/f73b7cf), [`7a1f7e5`](https://github.com/klanarongz2009-sketch/terai-router/commit/7a1f7e5) and [`372cb32`](https://github.com/klanarongz2009-sketch/terai-router/commit/372cb32) (2026-10-22 03:15 to 03:44; 2026-10-21 20:15Z to 20:44Z) added [PROJECT_NOTICE.md](https://github.com/klanarongz2009-sketch/terai-router/blob/main/PROJECT_NOTICE.md) and its Thai copy, linked from both READMEs. The notice says TER-AI is an indie project that may pause, may close without a reason, may close over a legal claim about a model or its output (including music that sounds like real songs), or may close for good, and it explains which free services the project depends on (the Sesame agent and its credits, GitHub, Hugging Face). These are docs commits with no tag.
 
+## Phase 4: TERM AI comes back as a limited-time trial (2026-10-22)
+
+- **Request.** The maintainer asked to launch TERM AI in the repository for people to try for a limited time, and to remove it on 2027-01-01 at 00:00:00.
+- **What "TERM AI" is.** The Phase 0 program: `term_ai.py` with its regex rules and the TER-AI-0.5 intent model (character 1-3-gram Naive Bayes, 149 training sentences, 11 intents, leave-one-out 101/149). The later VM versions (TER-AI-0.6 and 0.6.1) were not shipped, because they were trained with real chat messages; the 0.5 data was written for the project.
+- **Implementation.** `src/terai_router/term_ai/` (bot, intent model, trial clock, data) and `terai term`. Rules, replies and thresholds are the original ones; `model.json` is byte-identical to the 2026-10-10 file and the tests rebuild it exactly from `train_data.json`. Output on the same 14 test messages was compared with the original program: identical apart from the display name.
+- **Time limit.** Fixed end `2027-01-01 00:00:00` at UTC+7. Before it a one-line notice; at and after it a clear message and exit code 3, nothing written; the Python API raises `TrialEnded`. Not added to the web demo (Thai-only replies, English-only demo UI). See [[TERM-AI]].
+- **Validation.** 54 new tests with an injected clock (one microsecond before, exactly at, after, the same instants in UTC and UTC-5, a session crossing midnight). pytest 347 passed, 4 skipped; parity unchanged; frozen 121/124, held-out 111/112. Installed from the tag in a fresh venv: version 0.14.0, `terai term "คำนวณ (12+8)*3"` answered `(12+8)*3 = 60`.
+- **Release.** v0.14.0 on 2026-10-22 04:53 (UTC+7), tag -> `0e2a5e5`; README banner and pinned announcement [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) in `147a410` on `main`.
+- **Planned removal.** 2027-01-01 00:00:00 (UTC+7): delete `src/terai_router/term_ai/`, `tests/test_term_ai.py`, `docs/TERM-AI.md` and the mentions listed on [[TERM-AI]]; unpin and close issue #6. Old tags stay.
+
 ## Side projects around the repository
 
 ### GET IDEAS, the ideas bot
@@ -247,7 +259,7 @@ Nothing in this section is in a release.
 | v1.0: languages other than Thai | Decision, not started | Languages not named yet; English first. |
 | Web chat for v1.0 | Proposal | Email login with a waitlist; guests keep no history. A free domain only (`terai.chat` is paid). |
 
-The next free release number is v0.14.0.
+The next free release number is v0.15.0.
 
 ## Version and test numbers over time
 
@@ -260,8 +272,9 @@ The next free release number is v0.14.0.
 | v0.11.0 | 138 passed, 1 skipped | + SANKPUP 688/688 |
 | v0.12.0 | 169 passed, 1 skipped | + MuML WA 330/330 |
 | v0.13.0 | 293 passed, 4 skipped | + Temmo remix 42/42 |
+| v0.14.0 | 347 passed, 4 skipped | same as v0.13.0; + TERM AI leave-one-out 101/149 |
 
-The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in every version from v0.7.0 to v0.13.0.
+The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in every version from v0.7.0 to v0.14.0.
 
 ## Known gaps and conflicts between sources
 
@@ -270,7 +283,7 @@ The intent router accuracy (97.6% frozen, 99.1% held-out) has been the same in e
 - **No tags before v0.10.0.** v0.7.0, v0.8.0 and v0.9.0 exist only as commit messages, README text and logs. The CHANGELOG starts at v0.10.0.
 - **TTH and SANKPUP dates.** Both were first built on 2026-10-17 but released on 2026-10-21 because of the credit pause. Their release date is 2026-10-21.
 - **TER-AI-0.5 accuracy.** The VM reports give two numbers for v0.5 on the 124-sentence set: 72/124 for the model as first shipped (72/73 on the old intents, 0 on the new ones) and 45/124 when retrained on the v0.6 training split. Later comparisons use 45/124.
-- **NOTICE heading.** NOTICE still titles its HIQ section "MUML 1.0 HIQ (text-to-music audio, prototype, not released)", although v0.13.0 released it.
+- **NOTICE heading.** NOTICE used to title its HIQ section "MUML 1.0 HIQ (text-to-music audio, prototype, not released)" after v0.13.0 released it. Fixed on `main` before v0.14.0 (the heading no longer says prototype).
 - **MUML 1.0 HIQ fine-tune.** Planned as a fine-tune, shipped without one (see v0.13.0).
 - **TTH named-voice spec.** The chat log of 2026-10-17 says a spec file was written, but the 2026-10-21 night shift found no such file and recreated it.
 - **v0.7.0 pytest count.** Not found in any source read for this page.

@@ -74,11 +74,15 @@ Measured 2026-10-21 on 8 vCPU, 8 GB RAM, no GPU, with `/usr/bin/time -v`. Thai t
 - Clean-machine `--setup`: yue-synth built in 36 s; the downloaded GGUF files match the reference SHA-256.
 - `python eval/muml_hiq_bench.py` renders the test prompts (needs `--setup` first). More tables: `docs/MUML-HIQ.md` in the repo.
 
+## TERM AI (v0.14.0, limited-time trial)
+
+The TER-AI-0.5 intent model inside TERM AI: leave-one-out 101/149 (67.8%) on its 149 training sentences (`python -m terai_router.term_ai.intent_model eval`). No held-out set exists for this model. The model file is byte-identical to the 2026-10-10 original and the tests rebuild it exactly from its data. See [[TERM-AI]].
+
 ## Unit tests
 
 ```
 $ PYTHONPATH=src pytest -q
-293 passed, 4 skipped in 16.11s
+347 passed, 4 skipped in 19.29s
 ```
 
 The 4 skipped tests make real speech or run real models and are opt-in.

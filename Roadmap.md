@@ -48,6 +48,15 @@
 - `--fade-out` for songs cut at the requested length, song length sized from the lyrics for yue2, and a `--setup` that checks git, cmake and a C++ compiler before downloading.
 - Thai song on yue2: 24:53, peak RSS 2.93 GB, CER 0.8598, 14/30 lyric words. Songs from yue2 or split are non-commercial only (CC-BY-NC-4.0). 293 tests. See [[MuML]] and [[Evaluation]].
 
+### v0.14.0: TERM AI, limited-time trial
+
+- `terai term`: the original Terminal AI of 2026-10-10 (rules plus the TER-AI-0.5 intent model), shipped as it was. Offline, no dependencies.
+- Limited-time trial: works until 2027-01-01 00:00:00 Asia/Bangkok (UTC+7); at and after that it prints that the trial ended and exits with code 3. 347 tests. See [[TERM-AI]].
+
+## Ending: TERM AI on 2027-01-01 00:00:00 (UTC+7)
+
+- TERM AI is removed from `main` at the end of the trial. The file list is on [[TERM-AI]] (Removal). Old tags and releases stay.
+
 ## Next: v1.0, more languages
 
 - Languages other than Thai, starting with English.

@@ -9,6 +9,7 @@
 - [TTH](TTH)
 - [SANKPUP](SANKPUP)
 - [MuML](MuML)
+- [TERM AI (trial until 2027-01-01)](TERM-AI)
 - [Knowledge Pack](Knowledge-Pack)
 - [Evaluation](Evaluation)
 - [GET IDEAS](GET-IDEAS)
