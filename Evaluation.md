@@ -45,6 +45,9 @@ chat chat_parity_probe_v08.json: turns=641 identical=641 diff=0
 chat total: turns=790 identical=790 diff=0
 web (mocked) chat_web_v09.json: turns=24 identical=24 diff=0 web_answers=8
 tth frontend: texts=850 checks=1700 identical=1700 diff=0
+sankpup offline: prompts=172 checks=688 identical=688 diff=0
+muml wa: prompts=55 checks=330 identical=330 diff=0
+muml wa: docs/muml_wa_table.js matches markov.json and has the GPL-3.0 header: True
 ```
 
 - Router: 607 sentences, same intent and normalized text, max confidence difference 6.66e-16.
@@ -52,12 +55,13 @@ tth frontend: texts=850 checks=1700 identical=1700 diff=0
 - Web search, mocked: 24/24 turns identical. Both versions get the same recorded MediaWiki API responses (`eval/web_fixtures_v09.json`); one of the 8 conversations simulates being offline.
 - TTH text frontend (v0.10): `prepare()` and `chunk()` in `docs/tth.js` vs `terai_router.tth` on 850 texts (36 cases in `eval/tth_cases_v10.json` plus every Python chat reply above) with both ครับ and ค่ะ: 1,700/1,700 identical. See [[TTH]].
 - SANKPUP offline generator (v0.11): `generateSvg()` in `docs/sankpup.js` vs `terai_router.sankpup.offline` on 172 prompts (the 12 Gemma bench prompts, the TTH cases and the router test set) with seeds 0 to 3: 688/688 identical SVG. See [[SANKPUP]].
+- MuML 1.0 WA (v0.12): `docs/muml_wa.js` vs `terai_router.muml_wa` on 55 prompts: 330/330 identical (prompt reading, tokens, notes and `.mid` bytes), and the demo's `docs/muml_wa_table.js` equals `markov.json`. See [[MuML]].
 
 ## Unit tests
 
 ```
 $ pytest -q
-138 passed, 1 skipped in 7.28s
+169 passed, 1 skipped in 33.69s
 ```
 
 Test files: `test_chat.py`, `test_chat_js_parity.py`, `test_cli.py`, `test_model.py`, `test_normalizer.py`, `test_sankpup.py`, `test_sankpup_js_parity.py`, `test_tth.py`, `test_tth_js_parity.py`, `test_tth_real.py`, `test_websearch.py`. The web search tests mock the network. The TTH tests need no model; `test_tth_real.py` makes real Wayu speech and runs only with `TERAI_TTH_REAL=1` (the skipped one).

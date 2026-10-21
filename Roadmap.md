@@ -35,6 +35,12 @@
 - Gemma 4 E2B bench on 8 CPU cores: 11/12 valid pictures, p50 24.2 s per picture.
 - SANKPUP tab in the browser demo (offline generator, byte-identical to Python, 688/688); 138 tests. See [[SANKPUP]].
 
+### v0.12.0: MuML 1.0 WA, music in the browser
+
+- `terai_router.muml_wa` and the MuML tab: a Thai or English prompt and a seed become a Folk or Rock song, synthesized by the Web Audio API, downloadable as .wav and .mid. No server, no cloud API.
+- Note writer: Markov v1 (seeded Markov chain from the Nottingham tunes), not the trained MuML 1.0 model yet; same interface so the model can replace it.
+- License: code MIT; the note table is GPL-3.0 data in its own files (Nottingham dataset). JavaScript vs Python 330/330; 169 tests. See [[MuML]].
+
 ## Next: v1.0, more languages
 
 - Languages other than Thai, starting with English.

@@ -2,7 +2,7 @@
 
 https://klanarongz2009-sketch.github.io/terai-router/
 
-One self-contained page in dark mode. It has three tabs: a chat, the intent router and SANKPUP (since v0.11.0: pictures from code with the offline generator, download as PNG, JPG or SVG; see [[SANKPUP]]).
+One self-contained page in dark mode. It has four tabs: a chat, the intent router, SANKPUP (since v0.11.0: pictures from code with the offline generator, download as PNG, JPG or SVG; see [[SANKPUP]]) and MuML (since v0.12.0: music with the Web Audio API, download as .wav or .mid; see [[MuML]]). The MuML note table is the one file loaded separately (`docs/muml_wa_table.js`, GPL-3.0 data); everything else is inlined.
 
 ## What runs where
 

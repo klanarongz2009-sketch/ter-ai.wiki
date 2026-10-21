@@ -9,7 +9,9 @@ It has two parts:
 - **TTH** (since v0.10.0). Thai text-to-speech: `terai tth "ข้อความ" -o out.wav`, `terai chat --speak`, and a Speak replies switch in the web demo. Local engine Wayu-Paxa-TTS-Edge (open weights by Paxa Labs, CC-BY-NC-4.0, non-commercial) with edge-tts as the online fallback; both optional. See [[TTH]].
 - **SANKPUP** (since v0.11.0). Pictures from code: a local Gemma 4 model (or a built-in offline generator) writes SVG, which is sanitized and rendered to PNG or JPG. A workflow, not an image model; local only, no cloud API. `terai sankpup "แมวสีส้มนั่งบนดวงจันทร์" -o cat.png`. See [[SANKPUP]].
 
-Current version: **0.11.0**.
+- **MuML 1.0 WA** (since v0.12.0). Music in the browser: a Thai or English prompt becomes a short Folk or Rock song, played with the Web Audio API, downloadable as `.wav` and `.mid`. The note writer is Markov v1, not the trained MuML 1.0 model yet. Code MIT, note table GPL-3.0 (built from the Nottingham dataset). See [[MuML]].
+
+Current version: **0.12.0**.
 
 The name: TER comes from the Thai word "เธอ" (you), and it works both ways. TER-AI calls the user เธอ, and the user calls TER-AI เธอ.
 
