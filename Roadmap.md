@@ -38,7 +38,7 @@
 ### v0.12.0: MuML 1.0 WA, music in the browser
 
 - `terai_router.muml_wa` and the MuML tab: a Thai or English prompt and a seed become a Folk or Rock song, synthesized by the Web Audio API, downloadable as .wav and .mid. No server, no cloud API.
-- Note writer: Markov v1 (seeded Markov chain from the Nottingham tunes), not the trained MuML 1.0 model yet; same interface so the model can replace it.
+- Note writer: Markov v1 (seeded Markov chain from the Nottingham tunes); same interface so the model can replace it. Replaced in v0.15.0: the trained MuML 1.0 network (`muml-1.0-net`) now writes the notes, and Markov v1 is only the fallback.
 - License: code MIT; the note table is GPL-3.0 data in its own files (Nottingham dataset). JavaScript vs Python 330/330; 169 tests. See [[MuML]].
 
 ### v0.13.0: MUML 1.0 HIQ, text-to-music audio on CPU

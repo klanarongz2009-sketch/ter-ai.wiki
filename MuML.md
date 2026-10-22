@@ -4,7 +4,7 @@ MuML is the TER-AI music family. It has two released members: **MuML 1.0 WA** (i
 
 **MuML 1.0 WA** (MuML 1.0 Web Audio API) is the member that runs in the browser, released in **v0.12.0**: type a prompt in Thai or English, and it writes a short song and plays it with sounds synthesized by the Web Audio API.
 
-**Important:** in v0.12.0 the notes come from **Markov v1**, a seeded Markov chain. It is **not** the trained MuML 1.0 model yet. Markov v1 uses the MuML 1.0 token language and the same interface (prompt + seed in, MuML tokens out), so the trained model can replace it later. The MuML tab says which note writer is in use.
+**Important:** since v0.15.0 the notes come from the trained **MuML 1.0 network** (`muml-1.0-net`, [below](#muml-10-network-writer-v0150)). **Markov v1**, the seeded Markov chain that wrote the notes in v0.12.0, is only the fallback when the weights cannot load (or numpy is missing, in Python). Both use the MuML 1.0 token language and the same interface (prompt + seed in, MuML tokens out). The MuML tab says which note writer is in use.
 
 ## Use it in the browser
 
@@ -14,7 +14,7 @@ MuML is the TER-AI music family. It has two released members: **MuML 1.0 WA** (i
    - `เพลงร็อกมันส์ๆ 140 bpm คีย์ E minor 30 วินาที`
    - `rock reel key of D 120 bpm 30 seconds`
    - `เพลงเศร้า วอลทซ์ คีย์ A minor 30 วินาที`
-3. Pick **Style** (Auto, Folk or Rock) and a **Seed**. The same prompt, style and seed always give the same song.
+3. Pick **Style** (Auto, Folk or Rock), a **Seed** and the **Writer** (MuML 1.0 network, the default, or Markov v1), then press **Write** or **Play**. The same prompt, style, seed and writer always give the same song.
 4. **Play** / **Stop**, or **Download .wav** (rendered with OfflineAudioContext) and **Download .mid** (Standard MIDI File, format 1, 24 ticks per quarter).
 
 Everything runs in your browser: no server, no cloud API, no soundfont, no samples.
@@ -23,17 +23,19 @@ Everything runs in your browser: no server, no cloud API, no soundfont, no sampl
 
 ```python
 from terai_router import muml_wa
-song = muml_wa.generate("เพลงเศร้า วอลทซ์ คีย์ A minor 30 วินาที", seed=3, style="auto")
-print(song["prompt"]["meter"], song["form"], song["note_writer"])   # 3/4 AB markov-v1
+song = muml_wa.generate("เพลงเศร้า วอลทซ์ คีย์ A minor 30 วินาที", seed=3, style="auto")   # writer="auto": the network when numpy and the weights are there
+print(song["prompt"]["meter"], song["form"], song["note_writer"])   # 3/4 net x1 muml-1.0-net
+# writer="markov" gives the Markov v1 fallback: 3/4 AB markov-v1
 open("waltz.mid", "wb").write(muml_wa.to_midi(song))
 ```
 
-Python is the reference. `docs/muml_wa.js` gives the same prompt reading, tokens, notes and `.mid` bytes. To render sample `.wav`/`.mp3` files with the real Web Audio API in headless Chromium: `python eval/muml_wa_render.py --out DIR`.
+Run `terai muml-wa --setup` once to download the network weights. Python is the reference. `docs/muml_wa_net.js` (MuML 1.0 network) and `docs/muml_wa.js` (Markov v1) give the same tokens, notes and `.mid` bytes. To render sample `.wav`/`.mp3` files with the real Web Audio API in headless Chromium: `python eval/muml_wa_render.py --out DIR`.
 
 ## How it works
 
 - **Prompt reading:** style (folk, rock, jig, reel, waltz...), mood (happy, sad...), BPM, key and mode, meter and length, in Thai or English.
-- **Note writer (Markov v1):** built from the MuML 1.0 training data (Nottingham folk tunes). Pitch is order-2 relative to the tonic, backing off to order-1; a chord is chosen per bar and a rhythm per whole bar; bar 7 of each part is V and each part ends on the tonic. Seeded with mulberry32, so it is repeatable.
+- **Note writer:** the MuML 1.0 network ([below](#muml-10-network-writer-v0150)).
+- **Fallback note writer (Markov v1):** built from the MuML 1.0 training data (Nottingham folk tunes). Pitch is order-2 relative to the tonic, backing off to order-1; a chord is chosen per bar and a rhythm per whole bar; bar 7 of each part is V and each part ends on the tonic. Seeded with mulberry32, so it is repeatable.
 - **Sound:**
   - Folk: fiddle-like lead (two detuned sawtooths, lowpass, delayed vibrato), strummed chords, oom-pah triangle bass.
   - Rock: distorted lead (WaveShaper, tanh, 4x oversampling), palm-muted power chords in eighth notes, square bass, a synthesized drum kit (kick, snare, hi-hat, crash).
@@ -41,8 +43,8 @@ Python is the reference. `docs/muml_wa.js` gives the same prompt reading, tokens
 
 ## Limits
 
-- The notes come from a Markov chain, not the MuML 1.0 network, so long-range structure is simple (AABB or AB).
-- Length is rounded to whole 8-bar parts: 30 seconds asked as a jig gives 36.5 seconds.
+- The MuML 1.0 network repeats almost no bars, so there are no clear AABB parts, and about a quarter of songs end on the tonic ([below](#muml-10-network-writer-v0150)). The Markov v1 fallback keeps long-range structure simple (AABB or AB).
+- With Markov v1, length is rounded to whole 8-bar parts: 30 seconds asked as a jig gives 36.5 seconds. The network stops at the first bar line after the asked length.
 - Folk is quieter than Rock (RMS about 0.10 vs 0.18 in the samples); there is no loudness normalization.
 
 ## Checks (v0.12.0)
