@@ -279,7 +279,7 @@ Nothing in this section is in a release.
 | v1.0: languages other than Thai | Decision, not started | Languages not named yet; English first. |
 | Web chat for v1.0 | Proposal | Email login with a waitlist; guests keep no history. A free domain only (`terai.chat` is paid). |
 
-The next free release number is v0.15.0.
+The next free release number is v0.17.0.
 
 ## Version and test numbers over time
 
