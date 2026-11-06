@@ -13,7 +13,7 @@ It has two parts:
 - **MUML 1.0 HIQ** (since v0.13.0). Real audio on a CPU: `terai muml --hiq "prompt" [--lyrics file] -o song.mp3` makes an .mp3 or .wav from a Thai or English prompt. ACE-Step 1.5 (MIT) for instrumentals and English songs, YuE2-3B (CC-BY-NC-4.0, non-commercial) for Thai lyrics; weights download once with `terai muml --hiq --setup`, none are in the repo. Slow on CPU, Thai lyrics only partly intelligible. See [[MuML]].
 - **TERM AI** (v0.14.0, **limited-time trial until 2027-01-01 00:00:00 Asia/Bangkok, UTC+7**). The original Terminal AI that TER-AI grew from: `terai term` runs the Thai terminal chatbot of 2026-10-10 (rules plus the TER-AI-0.5 intent model) as it was. At the cutoff it refuses to run (exit code 3) and it will be removed from the repository. See [[TERM-AI]] and the pinned [announcement](https://github.com/klanarongz2009-sketch/terai-router/issues/6).
 
-Current version: **0.16.0** (repository). Chat model: **TERAI1BETA**.
+Current version: **0.18.0-rc1** (repository, release candidate). New in it: **Tagentic1** (beta), a thinking + agentic model with a Telegram bot; see [[Tagentic1]] and the [Tagentic telegram bot community](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-telegram-bot-community). Chat model: **TERAI1BETA**.
 
 ## Versioning
 
