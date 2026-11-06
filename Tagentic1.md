@@ -20,7 +20,16 @@ terai tagentic "hello"
 
 ## Community and support
 
-[Tagentic telegram bot community](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-telegram-bot-community) on GitHub Discussions: questions, bug reports, ideas. **Teemate**, an automated support assistant, may answer first; it follows the docs, can be wrong, and tags anything that needs a person for the maintainer. Add the `no-ai` label to a post for no automated reply. The maintainer is a boarding-school student and may answer late ([PROJECT_NOTICE](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/PROJECT_NOTICE.md)).
+The Tagentic telegram bot community is a section on GitHub Discussions with four categories. Each of the first three has a form that asks for what is needed.
+
+- [Tagentic bot Q&A](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-bot-q-a): questions about setup, commands, owner and public mode, limits. The person who asked marks the reply that solves it as the answer.
+- [Tagentic bot bug reports](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-bot-bug-reports): something is broken. Remove tokens and chat ids from logs before posting.
+- [Tagentic bot ideas](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-bot-ideas): features and improvements. Ideas are not promises.
+- [Tagentic telegram bot community](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-telegram-bot-community): general talk, things you built, anything that does not fit above.
+
+Security vulnerabilities go to [Report a vulnerability](https://github.com/klanarongz2009-sketch/ter-ai/security/advisories/new), not to Discussions.
+
+**Teemate**, an automated support assistant, may answer first in all four categories; it follows the docs, can be wrong, never marks an answer in Q&A, and tags anything that needs a person for the maintainer. Add the `no-ai` label to a post for no automated reply. The maintainer is a boarding-school student and may answer late ([PROJECT_NOTICE](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/PROJECT_NOTICE.md)).
 
 ## License
 
