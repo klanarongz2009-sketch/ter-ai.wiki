@@ -21,7 +21,7 @@
 
 **Links**
 
-- [Repository](https://github.com/klanarongz2009-sketch/terai-router)
-- [Live demo](https://klanarongz2009-sketch.github.io/terai-router/)
-- [Issues](https://github.com/klanarongz2009-sketch/terai-router/issues)
+- [Repository](https://github.com/klanarongz2009-sketch/ter-ai)
+- [Live demo](https://klanarongz2009-sketch.github.io/ter-ai/)
+- [Issues](https://github.com/klanarongz2009-sketch/ter-ai/issues)
 - [Tagentic telegram bot community](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-telegram-bot-community)

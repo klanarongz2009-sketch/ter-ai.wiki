@@ -4,7 +4,7 @@ GET IDEAS is a bot that answers GitHub Issues in this repository with ideas. Ask
 
 ## How to ask
 
-1. Open a new issue: https://github.com/klanarongz2009-sketch/terai-router/issues/new
+1. Open a new issue: https://github.com/klanarongz2009-sketch/ter-ai/issues/new
 2. Use any title. Write what you want ideas about in the body.
 3. Or add a comment to an existing issue.
 

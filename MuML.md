@@ -8,7 +8,7 @@ MuML is the TER-AI music family. It has two released members: **MuML 1.0 WA** (i
 
 ## Use it in the browser
 
-1. Open the [web demo](https://klanarongz2009-sketch.github.io/terai-router/) and go to the **MuML** tab.
+1. Open the [web demo](https://klanarongz2009-sketch.github.io/ter-ai/) and go to the **MuML** tab.
 2. Type a prompt, or tap one of the examples. You can give mood, style, BPM, key, meter and length:
    - `เพลงโฟล์คสนุกๆ จิ๊ก 30 วินาที`
    - `เพลงร็อกมันส์ๆ 140 bpm คีย์ E minor 30 วินาที`
@@ -61,7 +61,7 @@ Run `terai muml-wa --setup` once to download the network weights. Python is the 
 
 ## MuML 1.0 network writer (v0.15.0)
 
-Since [v0.15.0](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0) MuML 1.0 WA writes notes with the trained MuML 1.0 network. Markov v1 is only the fallback.
+Since [v0.15.0](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.15.0) MuML 1.0 WA writes notes with the trained MuML 1.0 network. Markov v1 is only the fallback.
 
 - **Model.** Decoder-only transformer, 4 layers, d_model 256, 4 heads, context 512, 163 tokens, 3,332,352 parameters, trained from scratch on the Nottingham tunes (30 epochs, best val loss 1.3780). Weights `docs/muml-1.0-int8.bin` (int8, 3,421,372 bytes, val loss 1.3779), also attached to the release.
 - **Browser.** `docs/muml_wa_net.js` runs the network in the page (no server). The MuML tab has a Writer choice (MuML 1.0 network / Markov v1); weights download once; if they fail, Markov v1 writes the song and the tab says so.
@@ -76,7 +76,7 @@ Since [v0.15.0](https://github.com/klanarongz2009-sketch/terai-router/releases/t
 MUML 1.0 HIQ makes real audio: a Thai or English prompt (and optional lyrics) in, an .mp3 or .wav out, on a CPU with 8 GB RAM, free and offline after the first download. It is built on other open models; the weights are not fine-tuned and are **not stored in the repository**. A prompt adapter turns Thai prompts into English music tags (genre, Thai instruments such as phin and khaen, mood) and moves BPM, length, key and meter into their own fields.
 
 ```
-pip install git+https://github.com/klanarongz2009-sketch/terai-router.git@v0.13.0
+pip install git+https://github.com/klanarongz2009-sketch/ter-ai.git@v0.13.0
 terai muml --hiq --setup        # once: downloads the GGUF weights, builds acestep.cpp and yue2.cpp (git, cmake, C++17)
 terai muml --hiq --status
 terai muml --hiq "Lo-fi hip hop, 85 BPM, 30 seconds" -o lofi.mp3

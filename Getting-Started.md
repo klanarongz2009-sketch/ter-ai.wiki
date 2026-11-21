@@ -3,7 +3,7 @@
 ## Install
 
 ```
-pip install git+https://github.com/klanarongz2009-sketch/terai-router.git
+pip install git+https://github.com/klanarongz2009-sketch/ter-ai.git
 ```
 
 From a local clone: `pip install .`

@@ -1,6 +1,6 @@
 # Web Demo
 
-https://klanarongz2009-sketch.github.io/terai-router/
+https://klanarongz2009-sketch.github.io/ter-ai/
 
 One self-contained page in dark mode. It has four tabs: a chat, the intent router, SANKPUP (since v0.11.0: pictures from code with the offline generator, download as PNG, JPG or SVG; see [[SANKPUP]]) and MuML (since v0.12.0: music with the Web Audio API, download as .wav or .mid; see [[MuML]]). Since v0.15.0 the MuML tab writes notes with the trained MuML 1.0 network (code inlined; weights `muml-1.0-int8.bin`, 3.4 MB, GPL-3.0, downloaded once on first write) and falls back to Markov v1, whose note table is loaded as a separate file (`docs/muml_wa_table.js`, GPL-3.0 data).
 

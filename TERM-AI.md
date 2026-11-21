@@ -1,6 +1,6 @@
 # TERM AI (limited-time trial)
 
-> Announcement (pinned): [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) · Release: [v0.14.0](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.14.0) · Repo doc: [docs/TERM-AI.md](https://github.com/klanarongz2009-sketch/terai-router/blob/main/docs/TERM-AI.md)
+> Announcement (pinned): [issue #6](https://github.com/klanarongz2009-sketch/ter-ai/issues/6) · Release: [v0.14.0](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.14.0) · Repo doc: [docs/TERM-AI.md](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/docs/TERM-AI.md)
 
 > **Limited-time trial, added in v0.14.0 (2026-10-22).** TERM AI works until
 > **2027-01-01 00:00:00 Asia/Bangkok (UTC+7)**, which is 2026-12-31 17:00:00 UTC.
@@ -35,7 +35,7 @@ here so people can try where TER-AI started.
 ## Run it
 
 ```
-pip install git+https://github.com/klanarongz2009-sketch/terai-router.git@v0.14.0
+pip install git+https://github.com/klanarongz2009-sketch/ter-ai.git@v0.14.0
 terai term                         # interactive; type ออก, exit or quit to end
 terai term "คำนวณ (12+8)*3"
 terai term --debug "ช่วยคิดเลข 3 คูณ 4"   # shows [rule] or [model: intent p= cov=]
@@ -48,7 +48,7 @@ Example (the first line goes to stderr):
 
 ```
 $ terai term "คำนวณ (12+8)*3"
-TERM AI is a limited-time trial: it stops working at 2027-01-01 00:00:00 Asia/Bangkok (UTC+7) and will be removed from terai-router then (N days left).
+TERM AI is a limited-time trial: it stops working at 2027-01-01 00:00:00 Asia/Bangkok (UTC+7) and will be removed from ter-ai then (N days left).
 TERM AI> (12+8)*3 = 60
 ```
 
@@ -76,8 +76,8 @@ daylight saving time, so no tz database is needed). It lives in
 
 | When | `terai term` (any arguments, `--help` included) | Python API |
 |---|---|---|
-| Before 2027-01-01 00:00:00 UTC+7 | prints one line to stderr: `TERM AI is a limited-time trial: it stops working at 2027-01-01 00:00:00 Asia/Bangkok (UTC+7) and will be removed from terai-router then (N days left).`, then runs; exit code 0 | works |
-| At 2027-01-01 00:00:00 UTC+7 or later | prints ``TERM AI trial ended at 2027-01-01 00:00:00 Asia/Bangkok (UTC+7). It no longer runs and is being removed from terai-router. Use `terai chat` instead.`` to stderr, prints nothing to stdout, does not read or write the memory file; **exit code 3** | `TermAI(...)` and `TermAI.reply()` raise `TrialEnded` |
+| Before 2027-01-01 00:00:00 UTC+7 | prints one line to stderr: `TERM AI is a limited-time trial: it stops working at 2027-01-01 00:00:00 Asia/Bangkok (UTC+7) and will be removed from ter-ai then (N days left).`, then runs; exit code 0 | works |
+| At 2027-01-01 00:00:00 UTC+7 or later | prints ``TERM AI trial ended at 2027-01-01 00:00:00 Asia/Bangkok (UTC+7). It no longer runs and is being removed from ter-ai. Use `terai chat` instead.`` to stderr, prints nothing to stdout, does not read or write the memory file; **exit code 3** | `TermAI(...)` and `TermAI.reply()` raise `TrialEnded` |
 | Interactive session still open at midnight | the next message gets no reply; the ended message is printed; exit code 3 | - |
 
 `python -m terai_router.term_ai.intent_model` follows the same rule (exit code 3). The check
@@ -101,7 +101,7 @@ only. There is no web limit to keep in sync.
 ## License
 
 Code MIT. `data/model.json` and `data/train_data.json` were written or trained for this
-project: MIT ([DATA_LICENSE](https://github.com/klanarongz2009-sketch/terai-router/blob/main/DATA_LICENSE)). No third-party code, data or weights.
+project: MIT ([DATA_LICENSE](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/DATA_LICENSE)). No third-party code, data or weights.
 
 ## Removal
 

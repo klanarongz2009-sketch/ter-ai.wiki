@@ -11,8 +11,8 @@ prompt -> [Gemma 4, local]  or  [offline generator] -> SVG code -> sanitizer -> 
 ## Install and use
 
 ```bash
-pip install "terai-router[sankpup] @ git+https://github.com/klanarongz2009-sketch/terai-router.git"         # offline generator + PNG/JPG
-pip install "terai-router[sankpup-gemma] @ git+https://github.com/klanarongz2009-sketch/terai-router.git"   # plus local Gemma 4 (llama-cpp-python)
+pip install "terai-router[sankpup] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git"         # offline generator + PNG/JPG
+pip install "terai-router[sankpup-gemma] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git"   # plus local Gemma 4 (llama-cpp-python)
 
 terai sankpup "แมวสีส้มนั่งบนดวงจันทร์" -o cat.png
 terai sankpup "a red sailboat on the sea" --engine offline -o boat.jpg --seed 3

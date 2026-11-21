@@ -13,7 +13,7 @@ Only the question text (minus question words), to th.wikipedia.org and en.wikipe
 Not in the language-model sense. The intent router reads one message at a time. `Chat` keeps the conversation: the last 200 turns, the facts the user told it and the context for follow-ups such as "แล้ว 5 ล่ะ", saved to a JSON session file. There is no token limit.
 
 ### Can I download the model?
-Yes. `pip install git+https://github.com/klanarongz2009-sketch/terai-router.git`, or download the repository. The model is one JSON file, `src/terai_router/data/model.json` (1.1 MB).
+Yes. `pip install git+https://github.com/klanarongz2009-sketch/ter-ai.git`, or download the repository. The model is one JSON file, `src/terai_router/data/model.json` (1.1 MB).
 
 ### How accurate is it?
 97.6% (121/124) on the frozen test set and 99.1% (111/112) on the held-out set. A 1B general model asked zero-shot got 44.4% on the same test set. See [Router](Router) and [Evaluation](Evaluation).
@@ -28,7 +28,7 @@ The ranking sometimes picks the wrong article, and Thai has no sentence marks, s
 Yes, under CC BY-SA 4.0: keep the attribution and share changes under the same license. See [Knowledge Pack](Knowledge-Pack).
 
 ### How do I suggest an idea or report a problem?
-Open an issue: https://github.com/klanarongz2009-sketch/terai-router/issues. [GET IDEAS](GET-IDEAS) replies with ideas every hour at minute 15.
+Open an issue: https://github.com/klanarongz2009-sketch/ter-ai/issues. [GET IDEAS](GET-IDEAS) replies with ideas every hour at minute 15.
 
 ### What does the name mean?
 TER comes from the Thai word "เธอ" (you). TER-AI calls the user เธอ, and the user calls TER-AI เธอ.

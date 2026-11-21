@@ -23,7 +23,7 @@ As an adaptation of Wikipedia text, the file is distributed under the Creative C
 
 Every answer Chat gives from this file ends with the article title and "CC BY-SA 4.0", so the source stays visible to the reader.
 
-The full notice is in [`DATA_LICENSE`](https://github.com/klanarongz2009-sketch/terai-router/blob/main/DATA_LICENSE). All other files in `src/terai_router/data/` (`model.json`, `typo_pairs.json`, `chitchat_th.json`) were written or trained for this project and are MIT licensed like the code.
+The full notice is in [`DATA_LICENSE`](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/DATA_LICENSE). All other files in `src/terai_router/data/` (`model.json`, `typo_pairs.json`, `chitchat_th.json`) were written or trained for this project and are MIT licensed like the code.
 
 ## Limits
 

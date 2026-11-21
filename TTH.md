@@ -6,9 +6,9 @@ TTH is the text-to-speech part of TER-AI, added in v0.10.0. The name comes from 
 
 ```bash
 # local engine Wayu + edge-tts fallback (Python 3.10+, pulls torch)
-pip install "terai-router[tth] @ git+https://github.com/klanarongz2009-sketch/terai-router.git@v0.10.0"
+pip install "terai-router[tth] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git@v0.10.0"
 # only the small online fallback (edge-tts)
-pip install "terai-router[tth-edge] @ git+https://github.com/klanarongz2009-sketch/terai-router.git@v0.10.0"
+pip install "terai-router[tth-edge] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git@v0.10.0"
 terai tth --engines      # which engines are installed
 ```
 
@@ -76,7 +76,7 @@ Other English words are left for the engine. Then the text is cut into chunks of
 
 ## Web demo
 
-The Chat tab of the [web demo](https://klanarongz2009-sketch.github.io/terai-router/) has a **Speak replies (TTH)** switch. It is off by default and the choice is saved in localStorage (`terai.chat.speak.v1`). When it is on, every reply is prepared by `docs/tth.js` and read by the browser's Web Speech API (lang `th-TH`) with a Thai voice already on the device. Nothing is downloaded or sent by the page. If the browser has no Web Speech API, the switch is disabled and says so. The voice depends on the device; the Wayu voice is only in the Python package.
+The Chat tab of the [web demo](https://klanarongz2009-sketch.github.io/ter-ai/) has a **Speak replies (TTH)** switch. It is off by default and the choice is saved in localStorage (`terai.chat.speak.v1`). When it is on, every reply is prepared by `docs/tth.js` and read by the browser's Web Speech API (lang `th-TH`) with a Thai voice already on the device. Nothing is downloaded or sent by the page. If the browser has no Web Speech API, the switch is disabled and says so. The voice depends on the device; the Wayu voice is only in the Python package.
 
 ## Checks
 
@@ -93,4 +93,4 @@ The Chat tab of the [web demo](https://klanarongz2009-sketch.github.io/terai-rou
 - The voices are synthetic. Do not present TTH audio as a recording of a real person.
 - TTH does not use the Paxa Labs cloud API (Paxa TTS Flash).
 
-Full attribution: [NOTICE](https://github.com/klanarongz2009-sketch/terai-router/blob/main/NOTICE).
+Full attribution: [NOTICE](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/NOTICE).

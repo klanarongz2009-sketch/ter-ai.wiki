@@ -8,7 +8,7 @@
 - Waiting for approval by EU.org. Approval can take up to about a month.
 - DNS is hosted at deSEC (name servers `ns1.desec.io` and `ns2.desec.org`), with records pointing to GitHub Pages.
 
-Until it is approved, use the GitHub Pages address: https://klanarongz2009-sketch.github.io/terai-router/
+Until it is approved, use the GitHub Pages address: https://klanarongz2009-sketch.github.io/ter-ai/
 
 ## When it is approved
 

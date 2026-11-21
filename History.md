@@ -39,19 +39,19 @@ TER-AI is maintained by klanarongz2009 ([klanarongz2009-sketch](https://github.c
 | 2026-10-16 16:15 | v0.8.0 | Offline Thai Chat with tools, knowledge pack and memory | commits `4e24fd3`, `a06c752`, `eb5bc0d` |
 | 2026-10-16 16:37 | v0.9.0 | Opt-in web search (Wikipedia th/en, SearXNG) | commits `33e9eb2`, `3b6821b` |
 | 2026-10-16 17:47 | terai.eu.org | Domain requested at nic.eu.org | Status: still pending |
-| 2026-10-16 17:59 | GET IDEAS | Ideas bot on GitHub Issues, first test issue #1 | [issue #1](https://github.com/klanarongz2009-sketch/terai-router/issues/1) |
+| 2026-10-16 17:59 | GET IDEAS | Ideas bot on GitHub Issues, first test issue #1 | [issue #1](https://github.com/klanarongz2009-sketch/ter-ai/issues/1) |
 | 2026-10-16 18:19 | Wiki | 12-page wiki with sidebar and footer | wiki commit `a8d450a` |
 | 2026-10-17 to 2026-10-21 | Pause | Agent credits ran out; TTH and SANKPUP were built but not released | build logs |
-| 2026-10-21 08:36 | v0.10.0 | TTH, Thai text-to-speech | tag `v0.10.0` -> `3d2e9be`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.10.0) |
-| 2026-10-21 08:57 | v0.11.0 | SANKPUP, pictures from code | tag `v0.11.0` -> `a03b86c`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.11.0) |
-| 2026-10-21 10:43 | v0.12.0 | MuML 1.0 WA, music in the browser | tag `v0.12.0` -> `9ce492d`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.12.0) |
+| 2026-10-21 08:36 | v0.10.0 | TTH, Thai text-to-speech | tag `v0.10.0` -> `3d2e9be`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.10.0) |
+| 2026-10-21 08:57 | v0.11.0 | SANKPUP, pictures from code | tag `v0.11.0` -> `a03b86c`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.11.0) |
+| 2026-10-21 10:43 | v0.12.0 | MuML 1.0 WA, music in the browser | tag `v0.12.0` -> `9ce492d`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.12.0) |
 | 2026-10-21 12:24 to 13:26 | Docs, privacy, English-only | README rewrite, history rewrite, README.th.md, English-only demo | commits `71cf7df`, `ff63e12`, `40fe086`, `676e390` |
 | 2026-10-21 12:38 | Temmo prototype | Game tab in the web demo, not released | commit `ff00b99` |
-| 2026-10-21 20:30 | v0.13.0 | MUML 1.0 HIQ, text-to-music audio on CPU | tag `v0.13.0` -> `c2cac26`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.13.0) |
+| 2026-10-21 20:30 | v0.13.0 | MUML 1.0 HIQ, text-to-music audio on CPU | tag `v0.13.0` -> `c2cac26`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.13.0) |
 | 2026-10-22 03:15 to 03:44 | Project notice | PROJECT_NOTICE.md and .th.md | commits `59239cf`, `f73b7cf`, `7a1f7e5`, `372cb32` |
-| 2026-10-22 04:53 | v0.14.0 | TERM AI, the original Terminal AI, back as a limited-time trial until 2027-01-01 00:00:00 (UTC+7) | tag `v0.14.0` -> `0e2a5e5`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.14.0), pinned [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) |
-| 2026-10-22 05:57 | v0.15.0 | MuML 1.0 WA writes notes with the trained MuML 1.0 network (Markov v1 only as fallback); model id separate from the repository version | tag `v0.15.0` -> `c416ad2`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0) |
-| 2026-10-22 06:26 | v0.16.0 | Model TERAI1BETA: local Gemma 4 writes chat replies with the rules as tools, grounding check, image reading; model ids separate from the repository version, written down in `versions.py` | tag `v0.16.0` -> `36ff01d`, [release](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.16.0) |
+| 2026-10-22 04:53 | v0.14.0 | TERM AI, the original Terminal AI, back as a limited-time trial until 2027-01-01 00:00:00 (UTC+7) | tag `v0.14.0` -> `0e2a5e5`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.14.0), pinned [issue #6](https://github.com/klanarongz2009-sketch/ter-ai/issues/6) |
+| 2026-10-22 05:57 | v0.15.0 | MuML 1.0 WA writes notes with the trained MuML 1.0 network (Markov v1 only as fallback); model id separate from the repository version | tag `v0.15.0` -> `c416ad2`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.15.0) |
+| 2026-10-22 06:26 | v0.16.0 | Model TERAI1BETA: local Gemma 4 writes chat replies with the rules as tools, grounding check, image reading; model ids separate from the repository version, written down in `versions.py` | tag `v0.16.0` -> `36ff01d`, [release](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.16.0) |
 | 2027-01-01 00:00 (UTC+7) | TERM AI removal (planned) | The trial ends; `terai term` stops running and TERM AI is removed from `main` | [[TERM-AI]] (Removal) |
 
 22 milestones in total: 4 before the public repository, 18 from the first public commit on (v0.16.0 included), plus the planned TERM AI removal on 2027-01-01.
@@ -103,7 +103,7 @@ These decisions from 2026-10-16 shaped every later release:
 
 ### v0.7.0: offline Thai intent router (2026-10-16 08:02)
 
-- **Commit.** [`27e9287`](https://github.com/klanarongz2009-sketch/terai-router/commit/27e9287) "TER-AI v0.7.0: offline Thai intent router that tolerates typos" (01:02Z). No git tag and no GitHub Release exist for v0.7.0.
+- **Commit.** [`27e9287`](https://github.com/klanarongz2009-sketch/ter-ai/commit/27e9287) "TER-AI v0.7.0: offline Thai intent router that tolerates typos" (01:02Z). No git tag and no GitHub Release exist for v0.7.0.
 - **What it is.** A pip-installable package `terai-router`, pure Python, no runtime dependencies, no language model inside. It reads one Thai or Thai-English message, fixes common typos and speech-to-text errors, and returns one of 15 intents with a confidence score. The model file is 1.1 MB.
 - **Validation** (`eval/results_v07.json`, `bench/typhoon_results.json`):
 
@@ -116,18 +116,18 @@ These decisions from 2026-10-16 shaped every later release:
 
   Baseline: `typhoon-ai/llama3.2-typhoon2-1b-instruct`, revision `7513a054`, greedy decoding, at most 6 new tokens, system prompt listing the 15 intents, AMD EPYC with 8 threads, run on 2026-10-16 before the first commit (`bench/typhoon_run2.log`; a first, partial run logged 2,418.0 ms on the test set and was replaced). The intent model has not changed since v0.7.0; the 2026-10-21 re-run of `training/evaluate.py` published in the README still gives 121/124 (0.167 ms) and 111/112 (0.213 ms).
 
-- **Follow-ups the same day.** [`3f24229`](https://github.com/klanarongz2009-sketch/terai-router/commit/3f24229) (15:00) added the repository and demo links; the GitHub Pages demo went live at https://klanarongz2009-sketch.github.io/terai-router/. [`c091cbe`](https://github.com/klanarongz2009-sketch/terai-router/commit/c091cbe) (15:12) documented install from GitHub and mobile-friendly CLI examples.
+- **Follow-ups the same day.** [`3f24229`](https://github.com/klanarongz2009-sketch/ter-ai/commit/3f24229) (15:00) added the repository and demo links; the GitHub Pages demo went live at https://klanarongz2009-sketch.github.io/ter-ai/. [`c091cbe`](https://github.com/klanarongz2009-sketch/ter-ai/commit/c091cbe) (15:12) documented install from GitHub and mobile-friendly CLI examples.
 
 ### v0.8.0: offline Thai Chat (2026-10-16 16:15 to 16:32)
 
-- **Commits.** [`4e24fd3`](https://github.com/klanarongz2009-sketch/terai-router/commit/4e24fd3) part 1 (Python chat), [`a06c752`](https://github.com/klanarongz2009-sketch/terai-router/commit/a06c752) part 2 (chat in the browser, `docs/chat.js`, lazy-loaded knowledge pack, JS/Python parity), [`eb5bc0d`](https://github.com/klanarongz2009-sketch/terai-router/commit/eb5bc0d) README. No tag, no GitHub Release.
+- **Commits.** [`4e24fd3`](https://github.com/klanarongz2009-sketch/ter-ai/commit/4e24fd3) part 1 (Python chat), [`a06c752`](https://github.com/klanarongz2009-sketch/ter-ai/commit/a06c752) part 2 (chat in the browser, `docs/chat.js`, lazy-loaded knowledge pack, JS/Python parity), [`eb5bc0d`](https://github.com/klanarongz2009-sketch/ter-ai/commit/eb5bc0d) README. No tag, no GitHub Release.
 - **What changed.** `terai chat`: an offline Thai chat that answers with real tools (calculator, date and time, unit conversion, random), answers knowledge questions from a bundled Thai Wikipedia pack of 8,192 articles with the source named, and remembers facts the user tells it. `DATA_LICENSE` was added because the knowledge pack is adapted from Thai Wikipedia under CC BY-SA 4.0. The wheel grew to 2.73 MB, of which `knowledge_th.json` is 11,937,726 bytes uncompressed (2,782,344 bytes over GitHub Pages gzip, as measured for the wiki).
 - **Validation.** pytest 42 passed after part 1 and 45 after part 2; chat parity JS vs Python 790/790 identical; router parity 607 sentences, no diff; `chat_eval_v08` 81/81, held-out 37/37, regression 16/16.
 - **Incidents.** One build task falsely reported that nothing ran, and part 2 failed once at 16:30 and was finished by hand at 16:32. Both are recorded in the logs; neither reached the published code.
 
 ### v0.9.0: opt-in web search (2026-10-16 16:37 to 16:47)
 
-- **Commits.** [`33e9eb2`](https://github.com/klanarongz2009-sketch/terai-router/commit/33e9eb2) part 1 (`websearch.py`, `terai chat --web`, optional `--searx URL`), [`3b6821b`](https://github.com/klanarongz2009-sketch/terai-router/commit/3b6821b) part 2 (web search switch in the browser demo, mocked-web parity). No tag, no GitHub Release.
+- **Commits.** [`33e9eb2`](https://github.com/klanarongz2009-sketch/ter-ai/commit/33e9eb2) part 1 (`websearch.py`, `terai chat --web`, optional `--searx URL`), [`3b6821b`](https://github.com/klanarongz2009-sketch/ter-ai/commit/3b6821b) part 2 (web search switch in the browser demo, mocked-web parity). No tag, no GitHub Release.
 - **What changed.** Chat stays offline by default. With web search on, only the question (minus question words) is sent to th.wikipedia.org and en.wikipedia.org, and to a SearXNG instance if one is set.
 - **Validation.** pytest 59 then 63 passed (14 new web-search tests with the network mocked); web-mock parity 24/24 (8 conversations, 24 turns, fixtures recorded from real Wikipedia on 2026-10-16); chat 790/790; intent 97.6% / 99.1% unchanged. A live browser test on GitHub Pages showed no request to Wikipedia with the switch off, and 1 to 2 requests (HTTP 200) with it on; 0 console errors.
 
@@ -150,7 +150,7 @@ The CHANGELOG starts here: v0.10.0 is the first version with a git tag, a GitHub
 
 ### v0.10.0: TTH, Thai text-to-speech (08:36)
 
-- **Evidence.** Tag `v0.10.0` -> [`3d2e9be`](https://github.com/klanarongz2009-sketch/terai-router/commit/3d2e9be); release ["TER-AI v0.10.0: TTH, Thai text-to-speech"](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.10.0), published 2026-10-21 01:37Z. Wiki page [TTH](TTH).
+- **Evidence.** Tag `v0.10.0` -> [`3d2e9be`](https://github.com/klanarongz2009-sketch/ter-ai/commit/3d2e9be); release ["TER-AI v0.10.0: TTH, Thai text-to-speech"](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.10.0), published 2026-10-21 01:37Z. Wiki page [TTH](TTH).
 - **What changed.** `terai tth "ข้อความ" -o out.wav`, `terai chat --speak`, and a Speak replies switch in the web demo. A Thai text frontend shared by Python and JavaScript reads numbers, times, versions, maths symbols, units, abbreviations and acronyms in Thai, and drops links and emoji.
 - **Engines.** `wayu` (default): Wayu-Paxa-TTS-Edge, 82M open weights by Paxa Labs / Wayu Research, run locally on CPU, weights (about 315 MB) downloaded from Hugging Face on first use and never stored in the repository; weights CC-BY-NC-4.0 (non-commercial, attribution), inference code Apache-2.0. `edge` (fallback): edge-tts, online, LGPL-3.0 plus Microsoft service terms. Install with the `[tth]` or `[tth-edge]` extra; the core install still has no dependencies.
 - **Why not the Paxa cloud API.** It was evaluated on 2026-10-17 (free tier: a one-time 100 credits per account) and not used; the open-weight local model runs free and without limits on the VM.
@@ -158,14 +158,14 @@ The CHANGELOG starts here: v0.10.0 is the first version with a git tag, a GitHub
 
 ### v0.11.0: SANKPUP, pictures from code (08:57)
 
-- **Evidence.** Tag `v0.11.0` -> [`a03b86c`](https://github.com/klanarongz2009-sketch/terai-router/commit/a03b86c); release ["v0.11.0: SANKPUP, pictures from code"](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.11.0), published 01:57Z. Wiki page [SANKPUP](SANKPUP).
+- **Evidence.** Tag `v0.11.0` -> [`a03b86c`](https://github.com/klanarongz2009-sketch/ter-ai/commit/a03b86c); release ["v0.11.0: SANKPUP, pictures from code"](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.11.0), published 01:57Z. Wiki page [SANKPUP](SANKPUP).
 - **What changed.** `terai sankpup`: a local model writes SVG, which is sanitized (no scripts, no external links) and rendered to PNG or JPG. It is a workflow, not an image model. Engines: `gemma` (Gemma 4 through llama-cpp-python or a local OpenAI-compatible server such as Ollama or llama-server), `offline` (deterministic, no download) and `auto` (default). Gemma 4 sizes `e2b` (default, fits 8 GB RAM on CPU), `e4b`, `12b`, `26b-a4b`, `31b`, official QAT Q4_0 GGUF, SHA-256 checked, downloaded with `--pull`.
 - **Validation.** Gemma 4 E2B on 8 CPU cores, 8 GB RAM, no GPU, 12 prompts: 11/12 valid pictures (Thai 5/6, English 6/6); time per picture p50 24.2 s, p95 49.1 s; model load 38 to 125 s. pytest 138 passed, 1 skipped; SANKPUP parity 688/688.
-- **Decisions after release.** On 2026-10-21 the maintainer settled the scope recorded in [issue #5](https://github.com/klanarongz2009-sketch/terai-router/issues/5): simple flat-vector scenes, freeform prompts, local-only, lenient thresholds. Two items are still open there: a prompt-match rubric and a blank-render guard.
+- **Decisions after release.** On 2026-10-21 the maintainer settled the scope recorded in [issue #5](https://github.com/klanarongz2009-sketch/ter-ai/issues/5): simple flat-vector scenes, freeform prompts, local-only, lenient thresholds. Two items are still open there: a prompt-match rubric and a blank-render guard.
 
 ### v0.12.0: MuML 1.0 WA, music in the browser (10:43)
 
-- **Evidence.** Prototype commit [`b1b9e18`](https://github.com/klanarongz2009-sketch/terai-router/commit/b1b9e18) (10:28), release commit tag `v0.12.0` -> [`9ce492d`](https://github.com/klanarongz2009-sketch/terai-router/commit/9ce492d); release ["v0.12.0: MuML 1.0 WA, music in the browser (Markov v1)"](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.12.0), published 03:43Z. Wiki page [MuML](MuML).
+- **Evidence.** Prototype commit [`b1b9e18`](https://github.com/klanarongz2009-sketch/ter-ai/commit/b1b9e18) (10:28), release commit tag `v0.12.0` -> [`9ce492d`](https://github.com/klanarongz2009-sketch/ter-ai/commit/9ce492d); release ["v0.12.0: MuML 1.0 WA, music in the browser (Markov v1)"](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.12.0), published 03:43Z. Wiki page [MuML](MuML).
 - **The MuML family.** The maintainer planned three music models: MuML 1.0 (his own model, trained from scratch), MUML 1.0 HIQ (fine-tuned from another model) and MuML 1.0 WA (runs in the browser with the Web Audio API).
 - **What changed.** A Thai or English prompt (mood, BPM, key, meter, length), a style (Auto, Folk or Rock) and a seed become a short song played with the Web Audio API and downloadable as `.wav` and `.mid`. The note writer is Markov v1, not the trained MuML 1.0 model, because MuML 1.0 was still training when WA was built.
 - **License decision.** The maintainer chose option A: code MIT; the note table, built from the Nottingham Music Database as cleaned by jukedeck/nottingham-dataset (commit `0992bb6c`), is GPL-3.0 and kept in its own files with the GPL text next to them (NOTICE item 7, DATA_LICENSE).
@@ -173,36 +173,36 @@ The CHANGELOG starts here: v0.10.0 is the first version with a git tag, a GitHub
 
 ### 2026-10-21: README rewrite
 
-Commit [`71cf7df`](https://github.com/klanarongz2009-sketch/terai-router/commit/71cf7df) (12:24): README rewrite with a table of released parts, benchmarks re-measured on 2026-10-21, and a license table with a commercial-use column. Docs only, no tag.
+Commit [`71cf7df`](https://github.com/klanarongz2009-sketch/ter-ai/commit/71cf7df) (12:24): README rewrite with a table of released parts, benchmarks re-measured on 2026-10-21, and a license table with a commercial-use column. Docs only, no tag.
 
 ### 2026-10-21: privacy rewrite
 
-- **What happened.** Personal test values had been committed in test data since v0.8.0 and v0.10.0. Commit [`ff63e12`](https://github.com/klanarongz2009-sketch/terai-router/commit/ff63e12) (12:35) "privacy: replace real phone number and persona details with fictional values; add handle to author" fixed the current tree. The history was then rewritten with `git filter-repo --replace-text` in a separate mirror (12 of 15 commits changed), checked (grep for the personal values found 0, the main tree was identical to `c3b56f5`, pytest on main and v0.12.0 gave 169 passed, 1 skipped, and `SHA256SUMS` matched), and force-pushed at 12:47 after the maintainer approved it.
+- **What happened.** Personal test values had been committed in test data since v0.8.0 and v0.10.0. Commit [`ff63e12`](https://github.com/klanarongz2009-sketch/ter-ai/commit/ff63e12) (12:35) "privacy: replace real phone number and persona details with fictional values; add handle to author" fixed the current tree. The history was then rewritten with `git filter-repo --replace-text` in a separate mirror (12 of 15 commits changed), checked (grep for the personal values found 0, the main tree was identical to `c3b56f5`, pytest on main and v0.12.0 gave 169 passed, 1 skipped, and `SHA256SUMS` matched), and force-pushed at 12:47 after the maintainer approved it.
 - **Hash mapping.** main `c3b56f5` -> `ff63e12`; v0.10.0 `765cd85` -> `3d2e9be`; v0.11.0 `b1fb40d` -> `a03b86c`; v0.12.0 `4867fa4` -> `9ce492d`; README rewrite `2ead5d5` -> `71cf7df`. Commits before v0.8.0 (`27e9287`, `3f24229`, `c091cbe`) kept their hashes. The three GitHub Releases were kept and point at the new tags.
 - **Still open.** Old commits stay reachable by their SHA until GitHub Support purges them. A personal value was also found later on the wiki TTH page; it was removed from the page (wiki commit `c44af7b`), but it is still in the wiki's git history. Rewriting the wiki history needs the maintainer's decision.
 
 ### 2026-10-21: English-only surfaces
 
-Commits [`40fe086`](https://github.com/klanarongz2009-sketch/terai-router/commit/40fe086) and [`ec2d4c0`](https://github.com/klanarongz2009-sketch/terai-router/commit/ec2d4c0) (12:54 to 12:55) moved Thai text out of README into `README.th.md`; [`676e390`](https://github.com/klanarongz2009-sketch/terai-router/commit/676e390) (13:08) made the web demo UI English only (no Thai page, no language switch). Thai stays only where it is functional: engine output, data, example prompts.
+Commits [`40fe086`](https://github.com/klanarongz2009-sketch/ter-ai/commit/40fe086) and [`ec2d4c0`](https://github.com/klanarongz2009-sketch/ter-ai/commit/ec2d4c0) (12:54 to 12:55) moved Thai text out of README into `README.th.md`; [`676e390`](https://github.com/klanarongz2009-sketch/ter-ai/commit/676e390) (13:08) made the web demo UI English only (no Thai page, no language switch). Thai stays only where it is functional: engine output, data, example prompts.
 
 ### 2026-10-21: Temmo prototype (not released)
 
 - **Proposal.** Temmo 1.0 is the maintainer's idea for an AI that builds complete, playable indie games, not mockups.
-- **Implementation.** Commit [`ff00b99`](https://github.com/klanarongz2009-sketch/terai-router/commit/ff00b99) (12:38) "Temmo 1.0 prototype (not released)": a game pipeline with local Gemma 4 by default and bring-your-own-key as an option, shown as a Temmo tab in the web demo. Remix commits [`f14294d`](https://github.com/klanarongz2009-sketch/terai-router/commit/f14294d), [`308449f`](https://github.com/klanarongz2009-sketch/terai-router/commit/308449f) and [`92b903a`](https://github.com/klanarongz2009-sketch/terai-router/commit/92b903a) (13:13 to 13:26) taught the remix rules English word order (for example "pink background, blue walls, faster enemies, more levels").
+- **Implementation.** Commit [`ff00b99`](https://github.com/klanarongz2009-sketch/ter-ai/commit/ff00b99) (12:38) "Temmo 1.0 prototype (not released)": a game pipeline with local Gemma 4 by default and bring-your-own-key as an option, shown as a Temmo tab in the web demo. Remix commits [`f14294d`](https://github.com/klanarongz2009-sketch/ter-ai/commit/f14294d), [`308449f`](https://github.com/klanarongz2009-sketch/ter-ai/commit/308449f) and [`92b903a`](https://github.com/klanarongz2009-sketch/ter-ai/commit/92b903a) (13:13 to 13:26) taught the remix rules English word order (for example "pink background, blue walls, faster enemies, more levels").
 - **Validation.** Temmo remix parity 42/42 (reported with v0.13.0). The README shows one sample game built locally with Gemma 4 E2B.
 - **Status.** Not tagged, not released, no Temmo server. A second Temmo task (community features and a free-tier queue) stopped when its budget ran out; its full-repo test run and commit are still to do.
 
 ### v0.13.0: MUML 1.0 HIQ, text-to-music audio on CPU (20:30)
 
-- **Evidence.** Tag `v0.13.0` -> [`c2cac26`](https://github.com/klanarongz2009-sketch/terai-router/commit/c2cac269e42bce2c3d391513c88d225c5bf011bb); release ["v0.13.0: MUML 1.0 HIQ, text-to-music audio on CPU"](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.13.0), published 13:31Z. main was fast-forwarded from `92b903a` to `c2cac26`, no force push. Details: [docs/MUML-HIQ.md](https://github.com/klanarongz2009-sketch/terai-router/blob/v0.13.0/docs/MUML-HIQ.md).
+- **Evidence.** Tag `v0.13.0` -> [`c2cac26`](https://github.com/klanarongz2009-sketch/ter-ai/commit/c2cac269e42bce2c3d391513c88d225c5bf011bb); release ["v0.13.0: MUML 1.0 HIQ, text-to-music audio on CPU"](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.13.0), published 13:31Z. main was fast-forwarded from `92b903a` to `c2cac26`, no force push. Details: [docs/MUML-HIQ.md](https://github.com/klanarongz2009-sketch/ter-ai/blob/v0.13.0/docs/MUML-HIQ.md).
 - **How it got there** (all 2026-10-21, branch `muml-hiq`):
   1. ACE-Step 1.5 through acestep.cpp was the first engine. Early Thai lyric tests were not intelligible: CER 0.8411 (best), with an English-song floor of 0.8131.
-  2. [`9a91f10`](https://github.com/klanarongz2009-sketch/terai-router/commit/9a91f10): lyrics run through `ace-lm` then `ace-synth`; the vocal language follows the lyrics; a smaller LM with romanised lyrics became the Thai default.
+  2. [`9a91f10`](https://github.com/klanarongz2009-sketch/ter-ai/commit/9a91f10): lyrics run through `ace-lm` then `ace-synth`; the vocal language follows the lyrics; a smaller LM with romanised lyrics became the Thai default.
   3. A search for open-weight models that sing Thai found none that document Thai lyrics besides ACE-Step 1.5. YuE2-3B (zh/en, CC-BY-NC-4.0) with Thai script measured CER 0.9065, 4/30 words.
-  4. [`741f7a6`](https://github.com/klanarongz2009-sketch/terai-router/commit/741f7a6): `--thai-vocal split`, an ACE-Step instrumental plus the local TTH Wayu voice per lyric line, pitched with pyworld and sidechain ducked. CLI result CER 0.2430.
-  5. Decision: the maintainer chose YuE2-3B as the main engine for Thai lyrics. [`c80a620`](https://github.com/klanarongz2009-sketch/terai-router/commit/c80a620): yue2.cpp (pinned `8af0174`, Q5_K_M, 32 steps) is the default for Thai lyrics, with `--vocal-engine yue2|ace|split`; ACE-Step stays for English and instrumentals.
-  6. [`9db0658`](https://github.com/klanarongz2009-sketch/terai-router/commit/9db0658): songs were cut mid-phrase because yue-synth stops at duration x 25 frames. Added `--fade-out` (default 2.5 s, quadratic, only when the last 0.25 s is louder than -40 dB) and a yue2 duration taken from the lyrics.
-  7. [`a1e4913`](https://github.com/klanarongz2009-sketch/terai-router/commit/a1e4913): `--setup` checks git, cmake and a C++ compiler before any weights download. [`77221c0`](https://github.com/klanarongz2009-sketch/terai-router/commit/77221c0): the reach report no longer claims that lyric sections outside the plan go unsung.
+  4. [`741f7a6`](https://github.com/klanarongz2009-sketch/ter-ai/commit/741f7a6): `--thai-vocal split`, an ACE-Step instrumental plus the local TTH Wayu voice per lyric line, pitched with pyworld and sidechain ducked. CLI result CER 0.2430.
+  5. Decision: the maintainer chose YuE2-3B as the main engine for Thai lyrics. [`c80a620`](https://github.com/klanarongz2009-sketch/ter-ai/commit/c80a620): yue2.cpp (pinned `8af0174`, Q5_K_M, 32 steps) is the default for Thai lyrics, with `--vocal-engine yue2|ace|split`; ACE-Step stays for English and instrumentals.
+  6. [`9db0658`](https://github.com/klanarongz2009-sketch/ter-ai/commit/9db0658): songs were cut mid-phrase because yue-synth stops at duration x 25 frames. Added `--fade-out` (default 2.5 s, quadratic, only when the last 0.25 s is louder than -40 dB) and a yue2 duration taken from the lyrics.
+  7. [`a1e4913`](https://github.com/klanarongz2009-sketch/ter-ai/commit/a1e4913): `--setup` checks git, cmake and a C++ compiler before any weights download. [`77221c0`](https://github.com/klanarongz2009-sketch/ter-ai/commit/77221c0): the reach report no longer claims that lyric sections outside the plan go unsung.
 - **Benchmarks** (measured 2026-10-21, 8 vCPU, 8 GB RAM, no GPU; Thai test song of 4 lyric lines, seed 42; CER from `airesearch/wav2vec2-large-xlsr-53-th` on the mixed song):
 
 | Run | Time | Peak RAM | CER | Lyric words heard |
@@ -220,7 +220,7 @@ Commits [`40fe086`](https://github.com/klanarongz2009-sketch/terai-router/commit
 
 ## Phase 3: project notice (2026-10-22)
 
-Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit/59239cf), [`f73b7cf`](https://github.com/klanarongz2009-sketch/terai-router/commit/f73b7cf), [`7a1f7e5`](https://github.com/klanarongz2009-sketch/terai-router/commit/7a1f7e5) and [`372cb32`](https://github.com/klanarongz2009-sketch/terai-router/commit/372cb32) (2026-10-22 03:15 to 03:44; 2026-10-21 20:15Z to 20:44Z) added [PROJECT_NOTICE.md](https://github.com/klanarongz2009-sketch/terai-router/blob/main/PROJECT_NOTICE.md) and its Thai copy, linked from both READMEs. The notice says TER-AI is an indie project that may pause, may close without a reason, may close over a legal claim about a model or its output (including music that sounds like real songs), or may close for good, and it explains which free services the project depends on (the Sesame agent and its credits, GitHub, Hugging Face). These are docs commits with no tag.
+Commits [`59239cf`](https://github.com/klanarongz2009-sketch/ter-ai/commit/59239cf), [`f73b7cf`](https://github.com/klanarongz2009-sketch/ter-ai/commit/f73b7cf), [`7a1f7e5`](https://github.com/klanarongz2009-sketch/ter-ai/commit/7a1f7e5) and [`372cb32`](https://github.com/klanarongz2009-sketch/ter-ai/commit/372cb32) (2026-10-22 03:15 to 03:44; 2026-10-21 20:15Z to 20:44Z) added [PROJECT_NOTICE.md](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/PROJECT_NOTICE.md) and its Thai copy, linked from both READMEs. The notice says TER-AI is an indie project that may pause, may close without a reason, may close over a legal claim about a model or its output (including music that sounds like real songs), or may close for good, and it explains which free services the project depends on (the Sesame agent and its credits, GitHub, Hugging Face). These are docs commits with no tag.
 
 ## Phase 4: TERM AI comes back as a limited-time trial (2026-10-22)
 
@@ -229,12 +229,12 @@ Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit
 - **Implementation.** `src/terai_router/term_ai/` (bot, intent model, trial clock, data) and `terai term`. Rules, replies and thresholds are the original ones; `model.json` is byte-identical to the 2026-10-10 file and the tests rebuild it exactly from `train_data.json`. Output on the same 14 test messages was compared with the original program: identical apart from the display name.
 - **Time limit.** Fixed end `2027-01-01 00:00:00` at UTC+7. Before it a one-line notice; at and after it a clear message and exit code 3, nothing written; the Python API raises `TrialEnded`. Not added to the web demo (Thai-only replies, English-only demo UI). See [[TERM-AI]].
 - **Validation.** 54 new tests with an injected clock (one microsecond before, exactly at, after, the same instants in UTC and UTC-5, a session crossing midnight). pytest 347 passed, 4 skipped; parity unchanged; frozen 121/124, held-out 111/112. Installed from the tag in a fresh venv: version 0.14.0, `terai term "คำนวณ (12+8)*3"` answered `(12+8)*3 = 60`.
-- **Release.** v0.14.0 on 2026-10-22 04:53 (UTC+7), tag -> `0e2a5e5`; README banner and pinned announcement [issue #6](https://github.com/klanarongz2009-sketch/terai-router/issues/6) in `147a410` on `main`.
+- **Release.** v0.14.0 on 2026-10-22 04:53 (UTC+7), tag -> `0e2a5e5`; README banner and pinned announcement [issue #6](https://github.com/klanarongz2009-sketch/ter-ai/issues/6) in `147a410` on `main`.
 - **Planned removal.** 2027-01-01 00:00:00 (UTC+7): delete `src/terai_router/term_ai/`, `tests/test_term_ai.py`, `docs/TERM-AI.md` and the mentions listed on [[TERM-AI]]; unpin and close issue #6. Old tags stay.
 
 ### v0.15.0: MuML 1.0 WA writes with the trained MuML 1.0 network (05:57)
 
-- **Evidence.** Commit and tag `v0.15.0` -> [`c416ad2`](https://github.com/klanarongz2009-sketch/terai-router/commit/c416ad2a47989cb8be9a2eb3298b70bd2dbce678); release ["v0.15.0: MuML 1.0 WA writes notes with the trained MuML 1.0 network"](https://github.com/klanarongz2009-sketch/terai-router/releases/tag/v0.15.0), published 22:57Z, asset `muml-1.0-int8.bin`. Wiki page [MuML](MuML).
+- **Evidence.** Commit and tag `v0.15.0` -> [`c416ad2`](https://github.com/klanarongz2009-sketch/ter-ai/commit/c416ad2a47989cb8be9a2eb3298b70bd2dbce678); release ["v0.15.0: MuML 1.0 WA writes notes with the trained MuML 1.0 network"](https://github.com/klanarongz2009-sketch/ter-ai/releases/tag/v0.15.0), published 22:57Z, asset `muml-1.0-int8.bin`. Wiki page [MuML](MuML).
 - **Why.** The maintainer said the models still felt like they answered from a script. MuML 1.0 WA was still writing notes with Markov v1 although MuML 1.0 had finished training.
 - **What changed.** The browser and the new `terai muml-wa` command write notes with the MuML 1.0 network (decoder-only transformer, 3,332,352 parameters, int8 weights 3,421,372 bytes, val loss 1.3779). Markov v1 stays only as the fallback. The model id (MuML 1.0, note writer `muml-1.0-net`) is now named separately from the repository version, which stays 0.x.
 - **Validation.** Distinct 4-grams 0.757 -> 0.927, bars repeated 22.3% -> 1.2%, notes in key 97.6% -> 98.3%, ends on tonic 100% -> 26.7%. pytest 353 passed, 4 skipped; parity Markov v1 330/330, network 30/30.
@@ -245,7 +245,7 @@ Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit
 - **Request.** The maintainer said TERAI, Temmo and MUML 1.0 still answered as if from a script, asked that the AI can read images, and that the TER-AI model version be separate from the repository version: the repository stays 0.X.Y with its 1.0 criteria unchanged, and the model is called TERAI1BETA.
 - **What changed.** `src/terai_router/brain/`: Gemma 4 E2B (QAT Q4_0 GGUF, CPU, llama-cpp-python) writes the reply; the old rules (calculator, date and time, units, memory, Thai Wikipedia pack, optional web search) are its tools; a grounding check allows only numbers from a tool result, the user's message or memory, with one retry and then the rule answer. Image reading through the Gemma 4 vision projector: `terai chat --image`, `terai vision`. Weights (about 4.3 GB) download with `terai chat --setup`, never committed. The web demo keeps the rule chat.
 - **Validation.** Fixed set of 52 cases: correct 22/30 -> 30/30, hallucination 1/52 -> 1/52, "I don't know" with no source 9/10 -> 9/10, varied small talk 6/12 -> 12/12; latency p50 15.9 s, p95 46.2 s on a busy CPU (load about 15 on 8 cores); peak RAM 4.7 GB. Vision on 12 test images: text CER 0.150 (Thai 0.165), 4/8 exact, questions 5/6. pytest 367 passed, 6 skipped; all parity suites unchanged.
-- **Release.** v0.16.0 on 2026-10-22 06:26 (UTC+7), tag -> [`36ff01d`](https://github.com/klanarongz2009-sketch/terai-router/commit/36ff01dd815a9bc3dea1d1008f0b8513205bb688). Planned as v0.15.0; MuML 1.0 WA took that number first.
+- **Release.** v0.16.0 on 2026-10-22 06:26 (UTC+7), tag -> [`36ff01d`](https://github.com/klanarongz2009-sketch/ter-ai/commit/36ff01dd815a9bc3dea1d1008f0b8513205bb688). Planned as v0.15.0; MuML 1.0 WA took that number first.
 - **Roadmap change.** The roadmap had said a language model backend would come only in 1.x. The maintainer asked for it now, so it shipped in 0.x as an optional model; the repository's 1.0 criteria did not change.
 
 ## Side projects around the repository
@@ -253,16 +253,16 @@ Commits [`59239cf`](https://github.com/klanarongz2009-sketch/terai-router/commit
 ### GET IDEAS, the ideas bot
 
 - **What it is.** A separate Sesame sub-agent that answers GitHub Issues of this repository with a numbered list of ideas (each with the idea, why, and a first step), signs "— GET IDEAS", and adds the label `get-ideas`. It checks every hour at minute 15. It reads `user.login` on every item: only the repository owner can ask it to act; everyone else gets ideas only. See [GET IDEAS](GET-IDEAS).
-- **Started.** 2026-10-16: [issue #1](https://github.com/klanarongz2009-sketch/terai-router/issues/1) "GET IDEAS test" (10:59Z, closed), then [#2](https://github.com/klanarongz2009-sketch/terai-router/issues/2) and [#3](https://github.com/klanarongz2009-sketch/terai-router/issues/3) (11:07Z and 11:08Z).
+- **Started.** 2026-10-16: [issue #1](https://github.com/klanarongz2009-sketch/ter-ai/issues/1) "GET IDEAS test" (10:59Z, closed), then [#2](https://github.com/klanarongz2009-sketch/ter-ai/issues/2) and [#3](https://github.com/klanarongz2009-sketch/ter-ai/issues/3) (11:07Z and 11:08Z).
 - **Rate limits** (added 2026-10-21): at most 5 replies per rolling hour, 30 per Bangkok day, 2 per author per hour; items over the limit are queued, never dropped; issues labelled `no-ai` are never answered.
-- **Issues written by AI tools.** [#4](https://github.com/klanarongz2009-sketch/terai-router/issues/4) (2026-10-19, labels `bug`, `get-ideas`) reports that web demo UI text leaks into name capture; a reply on 2026-10-21 reproduced it on v0.11.0 in both `docs/chat.js` and `chat.py`. It is still open and no fix commit exists. [#5](https://github.com/klanarongz2009-sketch/terai-router/issues/5) (2026-10-20, marked as drafted by an AI tool) proposed SANKPUP unknowns; its body was rewritten on 2026-10-21 to record the maintainer's decisions. Both are proposals and bug reports, not proof of shipped work.
+- **Issues written by AI tools.** [#4](https://github.com/klanarongz2009-sketch/ter-ai/issues/4) (2026-10-19, labels `bug`, `get-ideas`) reports that web demo UI text leaks into name capture; a reply on 2026-10-21 reproduced it on v0.11.0 in both `docs/chat.js` and `chat.py`. It is still open and no fix commit exists. [#5](https://github.com/klanarongz2009-sketch/ter-ai/issues/5) (2026-10-20, marked as drafted by an AI tool) proposed SANKPUP unknowns; its body was rewritten on 2026-10-21 to record the maintainer's decisions. Both are proposals and bug reports, not proof of shipped work.
 - **Paused.** Between 2026-10-17 and 2026-10-21 the bot did not run, because of the credit pause.
 
 ### terai.eu.org
 
 - **Decision.** The maintainer wanted a domain but not a paid one, so `terai.chat` (free in RDAP on 2026-10-16, but paid) was not registered.
 - **Request.** 2026-10-16 17:47 at nic.eu.org. DNS is hosted at deSEC (`ns1.desec.io`, `ns2.desec.org`) with records pointing to GitHub Pages.
-- **Status.** Pending. A DNS query on 2026-10-22 at about 03:58 still returned NXDOMAIN for `terai.eu.org`. Until approval, the demo is at https://klanarongz2009-sketch.github.io/terai-router/. See [Domain](Domain).
+- **Status.** Pending. A DNS query on 2026-10-22 at about 03:58 still returned NXDOMAIN for `terai.eu.org`. Until approval, the demo is at https://klanarongz2009-sketch.github.io/ter-ai/. See [Domain](Domain).
 
 ## Planned, not shipped
 
