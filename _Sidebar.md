@@ -23,6 +23,8 @@
 - [Web Demo](https://github.com/klanarongz2009-sketch/ter-ai/blob/docs/wiki-source-migration/docs/wiki/WEB_DEMO.md)
 - [Web Search](https://github.com/klanarongz2009-sketch/ter-ai/blob/docs/wiki-source-migration/docs/wiki/WEB_SEARCH.md)
 
+- [License](https://github.com/klanarongz2009-sketch/ter-ai/blob/docs/wiki-source-migration/docs/wiki/LICENSE.md)
+
 ## Project links
 - [Repository](https://github.com/klanarongz2009-sketch/ter-ai)
 - [Live demo](https://klanarongz2009-sketch.github.io/ter-ai/)
