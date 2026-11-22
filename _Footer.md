@@ -1,1 +1,1 @@
-The migrated documentation is maintained in the [repository docs index](https://github.com/klanarongz2009-sketch/ter-ai/blob/docs/wiki-license-split/docs/wiki/INDEX.md). Follow-up documentation corrections are under review in [draft PR #26](https://github.com/klanarongz2009-sketch/ter-ai/pull/26); links point to that review branch.
+The migrated documentation is maintained in the [repository docs index](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/docs/wiki/INDEX.md). Source-controlled Wiki links now target the stable `main` branch.
